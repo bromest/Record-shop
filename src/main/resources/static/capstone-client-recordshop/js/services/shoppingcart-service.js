@@ -102,6 +102,24 @@ class ShoppingCartService {
         this.cart.items.forEach(item => {
             this.buildItem(item, contentDiv)
         });
+
+        const totalDiv = document.createElement("div");
+        totalDiv.classList.add("cart-total");
+        const totalH3 = document.createElement("h3");
+        totalH3.innerText = `Total: $${Number(this.cart.total || 0).toFixed(2)}`;
+        totalDiv.appendChild(totalH3);
+        contentDiv.appendChild(totalDiv);
+
+        if (this.cart.items.length > 0)
+        {
+            const checkoutDiv = document.createElement("div");
+            const checkoutButton = document.createElement("button");
+            checkoutButton.classList.add("btn", "btn-success");
+            checkoutButton.innerText = "Checkout";
+            checkoutButton.addEventListener("click", () => this.checkout());
+            checkoutDiv.appendChild(checkoutButton);
+            contentDiv.appendChild(checkoutDiv);
+        }
     }
 
     buildItem(item, parent)
@@ -118,7 +136,10 @@ class ShoppingCartService {
         let photoDiv = document.createElement("div");
         photoDiv.classList.add("photo")
         let img = document.createElement("img");
-        img.src = `/images/products/${item.product.imageUrl}`
+        const imageFile = (productService && productService.hasPhoto(item.product.imageUrl))
+            ? item.product.imageUrl
+            : "no-image.jpg";
+        img.src = `./images/products/${imageFile}`;
         img.addEventListener("click", () => {
             showImageDetailForm(item.product.name, img.src)
         })
@@ -139,6 +160,35 @@ class ShoppingCartService {
 
 
         parent.appendChild(outerDiv);
+    }
+
+    checkout()
+    {
+        const url = `${config.baseUrl}/orders`;
+
+        axios.post(url, {})
+            .then(response => {
+                this.cart = {
+                    items: [],
+                    total: 0
+                };
+
+                this.updateCartDisplay();
+                this.loadCartPage();
+
+                const data = {
+                    message: `Order #${response.data.orderId} placed successfully!`
+                };
+
+                templateBuilder.append("message", data, "errors");
+            })
+            .catch(error => {
+                const data = {
+                    error: "Checkout failed."
+                };
+
+                templateBuilder.append("error", data, "errors");
+            });
     }
 
     clearCart()
