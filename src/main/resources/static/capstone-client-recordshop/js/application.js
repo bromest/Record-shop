@@ -4,6 +4,32 @@ function showLoginForm()
     templateBuilder.build('login-form', {}, 'login');
 }
 
+function showRegisterForm()
+{
+    templateBuilder.build('register-form', {}, 'login');
+}
+
+function register()
+{
+    const username = document.getElementById("register-username").value.trim();
+    const password = document.getElementById("register-password").value;
+    const confirm = document.getElementById("register-confirm").value;
+
+    if (!username || !password)
+    {
+        templateBuilder.append("error", { error: "Username and password are required." }, "errors");
+        return;
+    }
+    if (password !== confirm)
+    {
+        templateBuilder.append("error", { error: "Passwords do not match." }, "errors");
+        return;
+    }
+
+    userService.register(username, password, confirm);
+    hideModalForm();
+}
+
 function hideModalForm()
 {
     templateBuilder.clear('login');
