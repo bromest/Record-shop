@@ -76,6 +76,12 @@ public class AuthenticationController {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "User Already Exists.");
         }
 
+        if (!newUser.getPassword().equals(newUser.getConfirmPassword()))
+        {
+            // mismatched passwords -> 400 (not silently saved)
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Passwords do not match.");
+        }
+
         // create user
         User user = userService.create(new User(0, newUser.getUsername(), newUser.getPassword(), newUser.getRole()));
 
