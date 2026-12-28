@@ -4,6 +4,7 @@ import org.springframework.stereotype.Service;
 import org.yearup.models.Profile;
 import org.yearup.repository.ProfileRepository;
 
+// Business logic for creating, retrieving, and updating customer profiles
 @Service
 public class ProfileService
 {
@@ -14,16 +15,19 @@ public class ProfileService
         this.profileRepository = profileRepository;
     }
 
+    // Insert a new profile (called automatically during user registration)
     public Profile create(Profile profile)
     {
         return profileRepository.save(profile);
     }
 
+    // Load a user's profile by user_id (returns null when not found)
     public Profile getByUserId(int userId)
     {
         return profileRepository.findById(userId).orElse(null);
     }
 
+    // Update all profile fields for the given user_id
     public Profile update(int userId, Profile profile)
     {
         Profile existing = profileRepository.findById(userId).orElseThrow();

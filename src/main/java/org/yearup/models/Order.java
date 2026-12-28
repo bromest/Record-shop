@@ -5,21 +5,26 @@ import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+// JPA entity mapped to the "orders" table (one row per completed checkout)
 @Entity
 @Table(name = "orders")
 public class Order
 {
+    // Primary key generated automatically by MySQL AUTO_INCREMENT
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "order_id")
     private int orderId;
 
+    // Foreign key referencing users.user_id for the customer who placed the order
     @Column(name = "user_id")
     private int userId;
 
+    // Timestamp recorded when checkout runs
     @Column(name = "date")
     private LocalDateTime date;
 
+    // Shipping address snapshot copied from the user's profile at checkout time
     @Column(name = "address")
     private String address = "";
 

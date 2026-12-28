@@ -4,21 +4,26 @@ import jakarta.persistence.*;
 
 import java.math.BigDecimal;
 
+// JPA entity mapped to the "order_line_items" table (one row per product in an order)
 @Entity
 @Table(name = "order_line_items")
 public class OrderLineItem
 {
+    // Primary key generated automatically by MySQL AUTO_INCREMENT
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "order_line_item_id")
     private int orderLineItemId;
 
+    // Foreign key referencing orders.order_id (parent order)
     @Column(name = "order_id")
     private int orderId;
 
+    // Foreign key referencing products.product_id
     @Column(name = "product_id")
     private int productId;
 
+    // Price snapshot at the time of purchase (preserved even if the product price changes later)
     @Column(name = "sales_price")
     private BigDecimal salesPrice;
 

@@ -2,10 +2,12 @@ package org.yearup.models;
 
 import jakarta.persistence.*;
 
+// JPA entity mapped to the "shopping_cart" table (unique per user_id + product_id pair)
 @Entity
 @Table(name = "shopping_cart")
 public class CartItem
 {
+    // Primary key generated automatically by MySQL AUTO_INCREMENT
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "cart_item_id")

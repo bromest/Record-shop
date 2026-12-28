@@ -7,6 +7,7 @@ import org.yearup.repository.ProductRepository;
 import java.math.BigDecimal;
 import java.util.List;
 
+// Business logic for searching and managing store products
 @Service
 public class ProductService
 {
@@ -17,6 +18,7 @@ public class ProductService
         this.productRepository = productRepository;
     }
 
+    // Bug 1 fix: returns all matching products (both featured and non-featured)
     public List<Product> search(Integer categoryId, BigDecimal minPrice, BigDecimal maxPrice, String subCategory)
     {
         List<Product> products = categoryId != null

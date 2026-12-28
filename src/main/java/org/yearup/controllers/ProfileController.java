@@ -28,6 +28,7 @@ public class ProfileController
         this.userService = userService;
     }
 
+    // Resolves the authenticated username from the JWT Principal to its database user_id
     private int getCurrentUserId(Principal principal)
     {
         User user = userService.getByUserName(principal.getName());
@@ -38,6 +39,7 @@ public class ProfileController
         return user.getId();
     }
 
+    // GET /profile - returns the logged-in user's profile (404 if missing)
     @GetMapping("")
     public Profile getProfile(Principal principal)
     {
@@ -50,6 +52,7 @@ public class ProfileController
         return profile;
     }
 
+    // PUT /profile - updates the logged-in user's profile (404 if missing)
     @PutMapping("")
     public Profile updateProfile(Principal principal, @RequestBody Profile profile)
     {

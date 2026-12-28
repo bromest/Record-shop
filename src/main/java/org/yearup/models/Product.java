@@ -4,10 +4,12 @@ import jakarta.persistence.*;
 
 import java.math.BigDecimal;
 
+// JPA entity mapped to the "products" table (store catalog items)
 @Entity
 @Table(name = "products")
 public class Product
 {
+    // Primary key generated automatically by MySQL AUTO_INCREMENT
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "product_id")

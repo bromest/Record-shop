@@ -10,6 +10,7 @@ import org.yearup.repository.ShoppingCartRepository;
 
 import java.util.List;
 
+// Business logic for loading, adding, updating, and clearing a user's shopping cart
 @Service
 public class ShoppingCartService
 {

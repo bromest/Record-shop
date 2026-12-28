@@ -2,10 +2,12 @@ package org.yearup.models;
 
 import jakarta.persistence.*;
 
+// JPA entity mapped to the "profiles" table (1-to-1 with users; shares user_id as primary key)
 @Entity
 @Table(name = "profiles")
 public class Profile
 {
+    // Shared primary/foreign key referencing users.user_id
     @Id
     @Column(name = "user_id")
     private int userId;

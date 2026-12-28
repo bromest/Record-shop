@@ -29,9 +29,11 @@ public class OrdersController
         this.userService = userService;
     }
 
+    // POST /orders - converts the logged-in user's cart into an order and returns 201 Created
     @PostMapping("")
     public ResponseEntity<Order> checkout(Principal principal)
     {
+        // Resolve the authenticated username from the JWT Principal to a database user ID
         User user = userService.getByUserName(principal.getName());
         if (user == null)
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);

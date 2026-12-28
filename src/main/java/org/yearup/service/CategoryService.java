@@ -6,6 +6,7 @@ import org.yearup.repository.CategoryRepository;
 
 import java.util.List;
 
+// Business logic for managing product categories
 @Service
 public class CategoryService
 {

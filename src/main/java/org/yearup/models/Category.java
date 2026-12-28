@@ -2,10 +2,12 @@ package org.yearup.models;
 
 import jakarta.persistence.*;
 
+// JPA entity mapped to the "categories" table (product groupings such as Vinyl, Equipment)
 @Entity
 @Table(name = "categories")
 public class Category
 {
+    // Primary key generated automatically by MySQL AUTO_INCREMENT
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "category_id")

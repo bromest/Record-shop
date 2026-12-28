@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
+// In-memory API response model combining a full Product with cart quantity and discount
 public class ShoppingCartItem
 {
     private Product product = null;
@@ -47,6 +48,7 @@ public class ShoppingCartItem
         return this.product.getProductId();
     }
 
+    // Calculate (price * quantity) minus discount, rounded to 2 decimal places
     public BigDecimal getLineTotal()
     {
         BigDecimal basePrice = product.getPrice();

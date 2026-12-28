@@ -8,10 +8,12 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 
+// JPA entity mapped to the "users" table (authentication account and roles)
 @Entity
 @Table(name = "users")
 public class User {
 
+   // Primary key generated automatically by MySQL AUTO_INCREMENT
    @Id
    @GeneratedValue(strategy = GenerationType.IDENTITY)
    @Column(name = "user_id")
@@ -20,6 +22,7 @@ public class User {
    @Column(name = "username")
    private String username;
 
+   // BCrypt-hashed password; hidden from JSON responses
    @JsonIgnore
    @Column(name = "hashed_password")
    private String password;
@@ -31,9 +34,11 @@ public class User {
    @Transient
    private boolean activated;
 
+   // Derived Spring Security authorities parsed from the comma-separated role column
    @Transient
    private Set<Authority> authorities = new HashSet<>();
 
+   // Populate Spring Security authorities automatically after loading from the database
    @PostLoad
    private void onLoad() {
       this.activated = true;
