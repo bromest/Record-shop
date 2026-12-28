@@ -155,11 +155,47 @@ class ShoppingCartService {
         outerDiv.appendChild(descriptionDiv);
 
         let quantityDiv = document.createElement("div")
-        quantityDiv.innerText = `Quantity: ${item.quantity}`;
+        quantityDiv.classList.add("d-flex", "align-items-center", "gap-2", "my-2");
+
+        const minusBtn = document.createElement("button");
+        minusBtn.classList.add("btn", "btn-sm", "btn-outline-secondary");
+        minusBtn.innerText = "-";
+        minusBtn.addEventListener("click", () => this.updateQuantity(item.product.productId, item.quantity - 1));
+
+        const qtySpan = document.createElement("span");
+        qtySpan.innerText = `Quantity: ${item.quantity}`;
+
+        const plusBtn = document.createElement("button");
+        plusBtn.classList.add("btn", "btn-sm", "btn-outline-secondary");
+        plusBtn.innerText = "+";
+        plusBtn.addEventListener("click", () => this.updateQuantity(item.product.productId, item.quantity + 1));
+
+        quantityDiv.appendChild(minusBtn);
+        quantityDiv.appendChild(qtySpan);
+        quantityDiv.appendChild(plusBtn);
         outerDiv.appendChild(quantityDiv)
 
 
         parent.appendChild(outerDiv);
+    }
+
+    updateQuantity(productId, quantity)
+    {
+        const url = `${config.baseUrl}/cart/products/${productId}`;
+
+        axios.put(url, { quantity: quantity })
+            .then(response => {
+                this.setCart(response.data);
+                this.updateCartDisplay();
+                this.loadCartPage();
+            })
+            .catch(error => {
+                const data = {
+                    error: "Update quantity failed."
+                };
+
+                templateBuilder.append("error", data, "errors");
+            });
     }
 
     checkout()
@@ -226,7 +262,7 @@ class ShoppingCartService {
     updateCartDisplay()
     {
         try {
-            const itemCount = this.cart.items.length;
+            const itemCount = this.cart.items.reduce((sum, item) => sum + item.quantity, 0);
             const cartControl = document.getElementById("cart-items")
 
             cartControl.innerText = itemCount;

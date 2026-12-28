@@ -94,6 +94,12 @@ class UserService {
         axios.post(url, register)
              .then(response => {
                  console.log(response.data)
+
+                 const data = {
+                     message: "Account created! You can now log in."
+                 };
+
+                 templateBuilder.append("message", data, "errors")
              })
             .catch(error => {
 
@@ -139,7 +145,13 @@ class UserService {
 
         this.setHeaderLogin();
 
-        productService.enableButtons();
+        if (cartService)
+        {
+            cartService.cart = { items: [], total: 0 };
+            cartService.updateCartDisplay();
+        }
+
+        loadHome();
     }
 
 }
