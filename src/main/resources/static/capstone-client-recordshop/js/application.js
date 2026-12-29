@@ -67,6 +67,16 @@ function editProfile()
     profileService.loadProfile();
 }
 
+function editProfileFields()
+{
+    profileService.showForm();
+}
+
+function cancelProfileEdit()
+{
+    profileService.render(profileService.profile, false);
+}
+
 function saveProfile()
 {
     const firstName = document.getElementById("firstName").value;
