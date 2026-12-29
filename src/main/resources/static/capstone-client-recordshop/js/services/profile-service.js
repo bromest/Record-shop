@@ -113,10 +113,17 @@ class ProfileService
         axios.delete(url)
              .then(() => {
                  hideModalForm();
-                 this.render({}, true);
+                 this.profile = {};
+                 this.isNewProfile = true;
+
+                 // Account is deleted on the server, so log the user out immediately
+                 if (userService)
+                 {
+                     userService.logout();
+                 }
 
                  const data = {
-                     message: "Profile deleted."
+                     message: "Account and all associated data deleted."
                  };
 
                  templateBuilder.append("message", data, "errors");
