@@ -54,4 +54,16 @@ public class OrdersController
         Order created = orderService.checkout(user.getId());
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
+
+    // DELETE /orders/{orderId} - deletes one of the logged-in user's orders (204 No Content)
+    @DeleteMapping("{orderId}")
+    public ResponseEntity<Void> deleteOrder(Principal principal, @PathVariable int orderId)
+    {
+        User user = userService.getByUserName(principal.getName());
+        if (user == null)
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
+
+        orderService.deleteOrder(user.getId(), orderId);
+        return ResponseEntity.noContent().build();
+    }
 }

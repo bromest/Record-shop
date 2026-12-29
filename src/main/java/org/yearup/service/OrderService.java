@@ -136,4 +136,18 @@ public class OrderService
 
         return summaries;
     }
+
+    // Delete a single order owned by the user (removes line items first for FK safety)
+    @Transactional
+    public void deleteOrder(int userId, int orderId)
+    {
+        Order order = orderRepository.findById(orderId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Order not found."));
+
+        if (order.getUserId() != userId)
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You can only delete your own orders.");
+
+        orderLineItemRepository.deleteByOrderId(orderId);
+        orderRepository.deleteById(orderId);
+    }
 }
