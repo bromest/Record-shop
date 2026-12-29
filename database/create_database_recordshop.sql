@@ -183,6 +183,12 @@ VALUES  ('Audio-Technica AT-LP120XUSB Turntable', 349.99, 3, 'Professional direc
         ('Acoustic Foam Panels', 69.99, 3, 'Set of 12 foam panels for room acoustic treatment.', 'foam-panels.jpg', 30, 0, 'Charcoal'),
         ('Music Stand', 39.99, 3, 'Adjustable music stand for sheet music and tablets.', 'music-stand.jpg', 25, 0, 'Black');
 
+-- Mulatu Astatke (Ethio-jazz)
+INSERT INTO products (name, price, category_id, description, image_url, stock, featured, subcategory)
+VALUES  ('Mulatu Astatke - Mulatu of Ethiopia Vinyl', 34.99, 1, '1972 New York Ethio-jazz classic showcasing Mulatu Astatke''s signature vibraphone and title track "Mulatu".', 'mulatu-of-ethiopia-vinyl.jpg', 20, 1, 'Jazz'),
+        ('Mulatu Astatke - Ethio Jazz Vol. 1 Vinyl', 32.99, 1, 'Landmark Ethio-jazz pressing blending traditional Ethiopian scales with jazz, funk, and soul on vinyl.', 'yekatit-ethio-jazz-vinyl.jpg', 20, 1, 'Jazz'),
+        ('Mulatu Astatke - Éthiopiques Vol. 4 CD', 16.99, 2, 'Essential 1969-1974 Ethio-jazz and instrumental collection featuring Mulatu Astatke.', 'ethiopiques-vol-4-cd.jpg', 30, 1, 'Jazz');
+
 -- add shopping cart items
 INSERT INTO shopping_cart (user_id, product_id, quantity)
 VALUES  (3, 8, 1),
