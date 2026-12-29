@@ -9,7 +9,11 @@ import org.yearup.repository.OrderLineItemRepository;
 import org.yearup.repository.OrderRepository;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 
 // Business logic for converting a user's shopping cart into a persisted order
 @Service
@@ -19,16 +23,19 @@ public class OrderService
     private final OrderLineItemRepository orderLineItemRepository;
     private final ShoppingCartService shoppingCartService;
     private final ProfileService profileService;
+    private final ProductService productService;
 
     public OrderService(OrderRepository orderRepository,
                         OrderLineItemRepository orderLineItemRepository,
                         ShoppingCartService shoppingCartService,
-                        ProfileService profileService)
+                        ProfileService profileService,
+                        ProductService productService)
     {
         this.orderRepository = orderRepository;
         this.orderLineItemRepository = orderLineItemRepository;
         this.shoppingCartService = shoppingCartService;
         this.profileService = profileService;
+        this.productService = productService;
     }
 
     // run order creation, line item inserts, and cart clearing atomically
@@ -76,5 +83,57 @@ public class OrderService
         shoppingCartService.clearCart(userId);
 
         return savedOrder;
+    }
+
+    // Load all orders for a user (newest first) with line item product details and totals
+    public List<OrderSummaryDto> getOrdersByUserId(int userId)
+    {
+        List<Order> orders = new ArrayList<>(orderRepository.findByUserId(userId));
+        orders.sort(Comparator.comparingInt(Order::getOrderId).reversed());
+
+        List<OrderSummaryDto> summaries = new ArrayList<>();
+
+        for (Order order : orders)
+        {
+            OrderSummaryDto summary = new OrderSummaryDto();
+            summary.setOrderId(order.getOrderId());
+            summary.setDate(order.getDate());
+            summary.setAddress(order.getAddress());
+            summary.setCity(order.getCity());
+            summary.setState(order.getState());
+            summary.setZip(order.getZip());
+            summary.setShippingAmount(order.getShippingAmount());
+
+            List<OrderLineItem> lineItems = orderLineItemRepository.findByOrderId(order.getOrderId());
+            BigDecimal total = BigDecimal.ZERO;
+
+            for (OrderLineItem li : lineItems)
+            {
+                Product product = productService.getById(li.getProductId());
+                String name = product != null ? product.getName() : "Product #" + li.getProductId();
+                String imageUrl = product != null ? product.getImageUrl() : "no-image.jpg";
+
+                BigDecimal subTotal = li.getSalesPrice().multiply(BigDecimal.valueOf(li.getQuantity()));
+                BigDecimal discountAmount = subTotal.multiply(li.getDiscount() != null ? li.getDiscount() : BigDecimal.ZERO);
+                BigDecimal lineTotal = subTotal.subtract(discountAmount).setScale(2, RoundingMode.HALF_UP);
+
+                total = total.add(lineTotal);
+                summary.getItems().add(new OrderSummaryDto.OrderItemDto(
+                        li.getProductId(),
+                        name,
+                        imageUrl,
+                        li.getSalesPrice(),
+                        li.getQuantity(),
+                        li.getDiscount(),
+                        lineTotal
+                ));
+            }
+
+            summary.setTotal(total.add(order.getShippingAmount() != null ? order.getShippingAmount() : BigDecimal.ZERO)
+                                  .setScale(2, RoundingMode.HALF_UP));
+            summaries.add(summary);
+        }
+
+        return summaries;
     }
 }

@@ -6,14 +6,16 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import org.yearup.models.Order;
+import org.yearup.models.OrderSummaryDto;
 import org.yearup.models.User;
 import org.yearup.service.OrderService;
 import org.yearup.service.UserService;
 
 import java.security.Principal;
+import java.util.List;
 
 // REST controller for http://localhost:8080/orders
-// only logged in users can check out their own cart
+// only logged in users can check out their own cart or view their orders
 @RestController
 @RequestMapping("orders")
 @CrossOrigin
@@ -27,6 +29,17 @@ public class OrdersController
     {
         this.orderService = orderService;
         this.userService = userService;
+    }
+
+    // GET /orders - returns the logged-in user's order history (newest first)
+    @GetMapping("")
+    public List<OrderSummaryDto> getOrders(Principal principal)
+    {
+        User user = userService.getByUserName(principal.getName());
+        if (user == null)
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
+
+        return orderService.getOrdersByUserId(user.getId());
     }
 
     // POST /orders - converts the logged-in user's cart into an order and returns 201 Created
