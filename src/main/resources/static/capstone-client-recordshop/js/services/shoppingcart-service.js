@@ -7,7 +7,7 @@ class ShoppingCartService {
         total:0
     };
 
-    addToCart(productId)
+    addToCart(productId, btn)
     {
         const url = `${config.baseUrl}/cart/products/${productId}`;
         // const headers = userService.getHeaders();
@@ -16,8 +16,21 @@ class ShoppingCartService {
             .then(response => {
                 this.setCart(response.data)
 
-                this.updateCartDisplay()
+                this.updateCartDisplay(true)
 
+                // In-place confirmation right on the clicked button
+                if (btn)
+                {
+                    const originalText = btn.dataset.originalText || btn.innerText;
+                    btn.dataset.originalText = originalText;
+                    btn.innerText = "Added";
+                    btn.classList.add("is-added");
+                    clearTimeout(btn._resetTimer);
+                    btn._resetTimer = setTimeout(() => {
+                        btn.innerText = originalText;
+                        btn.classList.remove("is-added");
+                    }, 1100);
+                }
             })
             .catch(error => {
 
@@ -259,13 +272,19 @@ class ShoppingCartService {
              })
     }
 
-    updateCartDisplay()
+    updateCartDisplay(animate = false)
     {
         try {
             const itemCount = this.cart.items.reduce((sum, item) => sum + item.quantity, 0);
             const cartControl = document.getElementById("cart-items")
 
             cartControl.innerText = itemCount;
+
+            if (animate)
+            {
+                cartControl.classList.add("popping");
+                setTimeout(() => cartControl.classList.remove("popping"), 180);
+            }
         }
         catch (e) {
 

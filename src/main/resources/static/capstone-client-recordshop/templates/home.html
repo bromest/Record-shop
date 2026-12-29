@@ -1,5 +1,24 @@
+<section id="hero-strip" class="hero-strip">
+    <div class="hero-copy">
+        <p class="hero-eyebrow">Staff pick</p>
+        <h1 class="hero-title">Miles Davis &mdash; Kind of Blue (180g LP)</h1>
+        <p class="hero-desc">Essential modal jazz pressing with original liner notes. Hover any record below to pull the vinyl from its sleeve.</p>
+        <div class="hero-actions">
+            <button id="spin-toggle" type="button" class="btn hero-spin-btn" onclick="toggleHeroSpin()">Spin record</button>
+            <button type="button" class="btn hero-add-btn" onclick="cartService.addToCart(4, this)">Add to cart &mdash; $39.99</button>
+        </div>
+    </div>
+    <div class="hero-vinyl-wrap">
+        <div id="hero-disc" class="hero-disc" aria-hidden="true">
+            <div class="hero-disc-label">
+                <div class="hero-disc-hole"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
 <div class="filter-box">
-    <h3>Filter</h3>
+    <h3>Filter crate</h3>
 
     <div class="form-floating mb-3">
         <select name="" id="category-select" class="form-select"
@@ -29,7 +48,7 @@
             <option>Hip-Hop</option>
             <option>Folk</option>
             <option>Reggae</option>
-            <option>R&B</option>
+            <option>R&amp;B</option>
             <option>Country</option>
             <option>Alternative</option>
             <option>Electronic</option>
@@ -37,5 +56,6 @@
         <label for="subcategory-select">Genre</label>
     </div>
 
+    <button type="button" class="btn btn-outline-secondary w-100" onclick="resetFilters()">Clear filters</button>
 </div>
 <div id="content" class="content"></div>

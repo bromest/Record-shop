@@ -1,7 +1,8 @@
 {{#products}}
 <article class="product">
-    <div class="product-media">
-        <img src="./images/products/{{imageUrl}}" alt="{{name}}"
+    <div class="product-media sleeve-stage">
+        <div class="sleeve-disc-peek" aria-hidden="true"></div>
+        <img class="sleeve-cover" src="./images/products/{{imageUrl}}" alt="{{name}}"
              onclick="showImageDetailForm(`{{name}}`,'./images/products/{{imageUrl}}')"
         >
     </div>
@@ -13,7 +14,7 @@
         <p class="product-description">{{description}}</p>
     </div>
     <div class="add-button">
-        <button class="btn btn-success" onclick="cartService.addToCart({{productId}})">Add to cart</button>
+        <button type="button" class="btn btn-success" onclick="cartService.addToCart({{productId}}, this)">Add to cart</button>
     </div>
 </article>
 {{/products}}

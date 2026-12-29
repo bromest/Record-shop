@@ -122,6 +122,219 @@ header .cart #cart-items
     background-color: var(--mustard);
     color: var(--ink);
     border-radius: 2px;
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+header .cart #cart-items.popping
+{
+    transform: scale(1.26);
+}
+
+/* Staff Pick / Now Spinning Hero Strip */
+.hero-strip
+{
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 24px;
+    background-color: var(--ink);
+    color: var(--paper);
+    border: 1px solid var(--ink);
+    border-radius: 2px;
+}
+
+.hero-eyebrow
+{
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--mustard);
+    margin: 0 0 6px;
+}
+
+.hero-title
+{
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+    font-weight: 800;
+    color: #FFFFFF;
+    margin: 0 0 8px;
+    line-height: 1.2;
+}
+
+.hero-desc
+{
+    font-size: 0.9rem;
+    color: #D8D3C7;
+    margin: 0 0 14px;
+    max-width: 60ch;
+}
+
+.hero-actions
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.hero-spin-btn
+{
+    background-color: var(--mustard);
+    border-color: var(--mustard);
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 0.82rem;
+    border-radius: 2px;
+    touch-action: manipulation;
+}
+
+.hero-spin-btn:hover
+{
+    background-color: #D4972B;
+    border-color: #D4972B;
+    color: var(--ink);
+}
+
+.hero-add-btn
+{
+    background-color: var(--cobalt);
+    border-color: var(--cobalt);
+    color: #FFFFFF;
+    font-weight: 600;
+    font-size: 0.82rem;
+    font-variant-numeric: tabular-nums;
+    border-radius: 2px;
+    touch-action: manipulation;
+}
+
+.hero-add-btn:hover
+{
+    background-color: var(--cobalt-dark);
+    border-color: var(--cobalt-dark);
+    color: #FFFFFF;
+}
+
+.hero-vinyl-wrap
+{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@keyframes spinRecord
+{
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.hero-disc
+{
+    width: 120px;
+    height: 120px;
+    border-radius: 9999px;
+    background: radial-gradient(circle, #2a2a28 0 18%, #111 19% 38%, #262624 39% 40%, #111 41% 62%, #242422 63% 64%, #111 65% 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: spinRecord 8s linear infinite;
+    animation-play-state: paused;
+}
+
+.hero-disc.spinning
+{
+    animation-play-state: running;
+}
+
+.hero-disc-label
+{
+    width: 42px;
+    height: 42px;
+    border-radius: 9999px;
+    background-color: var(--cobalt);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-disc-hole
+{
+    width: 9px;
+    height: 9px;
+    border-radius: 9999px;
+    background-color: var(--paper);
+}
+
+/* Vinyl sleeve hover peek (fine-pointer devices only) */
+.sleeve-stage
+{
+    position: relative;
+}
+
+.sleeve-disc-peek
+{
+    position: absolute;
+    top: 10%;
+    right: -18%;
+    width: 80%;
+    height: 80%;
+    border-radius: 9999px;
+    background: radial-gradient(circle, #2a2a28 0 18%, #111 19% 46%, #292927 47% 49%, #111 50% 100%);
+    opacity: 0.92;
+    transform: translateX(-8%);
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sleeve-cover
+{
+    position: relative;
+    z-index: 2;
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine)
+{
+    .product:hover .sleeve-cover
+    {
+        transform: translateX(-10%);
+    }
+
+    .product:hover .sleeve-disc-peek
+    {
+        transform: translateX(12%);
+    }
+}
+
+/* In-place Added confirmation state */
+.btn.is-added
+{
+    background-color: #1C5D3F !important;
+    border-color: #1C5D3F !important;
+    color: #FFFFFF !important;
+}
+
+.btn
+{
+    touch-action: manipulation;
+}
+
+.btn:active
+{
+    transform: scale(0.98);
+    transition-duration: 0ms;
+}
+
+@media (max-width: 680px)
+{
+    .hero-strip
+    {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-vinyl-wrap
+    {
+        justify-content: flex-start;
+    }
 }
 
 /* Layout */

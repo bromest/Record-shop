@@ -148,6 +148,39 @@ function closeError(control)
     },3000);
 }
 
+function toggleHeroSpin()
+{
+    const disc = document.getElementById("hero-disc");
+    const btn = document.getElementById("spin-toggle");
+    if (!disc || !btn) return;
+
+    const isSpinning = disc.classList.toggle("spinning");
+    btn.innerText = isSpinning ? "Pause record" : "Spin record";
+}
+
+function resetFilters()
+{
+    const cat = document.getElementById("category-select");
+    const sub = document.getElementById("subcategory-select");
+    const min = document.getElementById("min-price");
+    const max = document.getElementById("max-price");
+    const minDisplay = document.getElementById("min-price-display");
+    const maxDisplay = document.getElementById("max-price-display");
+
+    if (cat) cat.value = "0";
+    if (sub) sub.value = "";
+    if (min) min.value = "0";
+    if (max) max.value = "500";
+    if (minDisplay) minDisplay.innerText = "0";
+    if (maxDisplay) maxDisplay.innerText = "500";
+
+    productService.clearCategoryFilter();
+    productService.clearSubcategoryFilter();
+    productService.clearMinPriceFilter();
+    productService.clearMaxPriceFilter();
+    productService.search();
+}
+
 document.addEventListener('DOMContentLoaded', () => {
 
     loadHome();
