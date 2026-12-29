@@ -1,0 +1,137 @@
+let ordersService;
+
+class OrdersService
+{
+    loadOrders(highlightOrderId = null)
+    {
+        const url = `${config.baseUrl}/orders`;
+
+        axios.get(url)
+            .then(response => {
+                this.renderOrders(response.data || [], highlightOrderId);
+            })
+            .catch(error => {
+                const data = {
+                    error: "Load orders failed."
+                };
+
+                templateBuilder.append("error", data, "errors");
+            });
+    }
+
+    renderOrders(orders, highlightOrderId)
+    {
+        const main = document.getElementById("main");
+        main.innerHTML = "";
+
+        const contentDiv = document.createElement("div");
+        contentDiv.id = "content";
+        contentDiv.classList.add("content-form");
+
+        const header = document.createElement("div");
+        header.classList.add("cart-header");
+        const h1 = document.createElement("h1");
+        h1.innerText = "Orders";
+        header.appendChild(h1);
+
+        const continueBtn = document.createElement("button");
+        continueBtn.type = "button";
+        continueBtn.classList.add("btn", "btn-outline-secondary");
+        continueBtn.innerText = "Continue shopping";
+        continueBtn.addEventListener("click", () => loadHome());
+        header.appendChild(continueBtn);
+
+        contentDiv.appendChild(header);
+
+        if (orders.length === 0)
+        {
+            const empty = document.createElement("div");
+            empty.classList.add("cart-item");
+            empty.innerText = "No orders yet. Add items to your cart and check out to see them here.";
+            contentDiv.appendChild(empty);
+            main.appendChild(contentDiv);
+            return;
+        }
+
+        orders.forEach(order => {
+            const card = document.createElement("div");
+            card.classList.add("cart-item");
+            if (highlightOrderId && order.orderId === highlightOrderId)
+            {
+                card.style.borderColor = "var(--cobalt)";
+                card.style.borderWidth = "2px";
+            }
+
+            const topRow = document.createElement("div");
+            topRow.classList.add("d-flex", "flex-wrap", "justify-content-between", "align-items-baseline", "gap-2");
+            const title = document.createElement("h4");
+            title.classList.add("m-0");
+            title.innerText = `Order #${order.orderId}`;
+            topRow.appendChild(title);
+
+            const dateText = document.createElement("span");
+            dateText.style.color = "var(--slate)";
+            dateText.style.fontSize = "0.875rem";
+            dateText.innerText = order.date ? new Date(order.date).toLocaleString() : "";
+            topRow.appendChild(dateText);
+            card.appendChild(topRow);
+
+            const address = document.createElement("div");
+            address.style.fontSize = "0.875rem";
+            address.style.color = "var(--slate)";
+            const parts = [order.address, order.city, order.state, order.zip].filter(Boolean);
+            address.innerText = parts.length ? `Ship to: ${parts.join(", ")}` : "";
+            if (address.innerText) card.appendChild(address);
+
+            (order.items || []).forEach(item => {
+                const row = document.createElement("div");
+                row.classList.add("photo", "pt-2");
+                row.style.borderTop = "1px solid var(--line)";
+
+                const img = document.createElement("img");
+                const imageFile = (productService && productService.hasPhoto(item.imageUrl))
+                    ? item.imageUrl
+                    : "no-image.jpg";
+                img.src = `./images/products/${imageFile}`;
+                img.alt = item.productName;
+                img.style.width = "64px";
+                img.style.height = "64px";
+                row.appendChild(img);
+
+                const details = document.createElement("div");
+                details.style.flex = "1";
+                const name = document.createElement("div");
+                name.style.fontWeight = "600";
+                name.innerText = item.productName;
+                const meta = document.createElement("div");
+                meta.style.fontSize = "0.85rem";
+                meta.style.color = "var(--slate)";
+                meta.innerText = `Qty ${item.quantity} × $${Number(item.salesPrice || 0).toFixed(2)}`;
+                details.appendChild(name);
+                details.appendChild(meta);
+                row.appendChild(details);
+
+                const lineTotal = document.createElement("div");
+                lineTotal.classList.add("price");
+                lineTotal.innerText = `$${Number(item.lineTotal || 0).toFixed(2)}`;
+                row.appendChild(lineTotal);
+
+                card.appendChild(row);
+            });
+
+            const totalRow = document.createElement("div");
+            totalRow.classList.add("cart-total", "pt-2");
+            totalRow.style.borderTop = "1px solid var(--line)";
+            totalRow.innerHTML = `<strong>Total: $${Number(order.total || 0).toFixed(2)}</strong>`;
+            card.appendChild(totalRow);
+
+            contentDiv.appendChild(card);
+        });
+
+        main.appendChild(contentDiv);
+    }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    ordersService = new OrdersService();
+});
