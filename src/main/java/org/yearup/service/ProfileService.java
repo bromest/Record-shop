@@ -27,10 +27,14 @@ public class ProfileService
         return profileRepository.findById(userId).orElse(null);
     }
 
-    // Update all profile fields for the given user_id
+    // Update all profile fields for the given user_id (or create if previously deleted)
     public Profile update(int userId, Profile profile)
     {
-        Profile existing = profileRepository.findById(userId).orElseThrow();
+        Profile existing = profileRepository.findById(userId).orElseGet(() -> {
+            Profile created = new Profile();
+            created.setUserId(userId);
+            return created;
+        });
         existing.setFirstName(profile.getFirstName());
         existing.setLastName(profile.getLastName());
         existing.setPhone(profile.getPhone());
@@ -40,5 +44,11 @@ public class ProfileService
         existing.setState(profile.getState());
         existing.setZip(profile.getZip());
         return profileRepository.save(existing);
+    }
+
+    // Delete a user's profile row by user_id
+    public void delete(int userId)
+    {
+        profileRepository.deleteById(userId);
     }
 }

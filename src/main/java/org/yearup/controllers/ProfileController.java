@@ -1,6 +1,7 @@
 package org.yearup.controllers;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
@@ -52,15 +53,24 @@ public class ProfileController
         return profile;
     }
 
-    // PUT /profile - updates the logged-in user's profile (404 if missing)
+    // PUT /profile - updates the logged-in user's profile (creates a row if previously deleted)
     @PutMapping("")
     public Profile updateProfile(Principal principal, @RequestBody Profile profile)
+    {
+        int userId = getCurrentUserId(principal);
+        return profileService.update(userId, profile);
+    }
+
+    // DELETE /profile - deletes the logged-in user's profile (204 No Content, 404 if missing)
+    @DeleteMapping("")
+    public ResponseEntity<Void> deleteProfile(Principal principal)
     {
         int userId = getCurrentUserId(principal);
 
         if (profileService.getByUserId(userId) == null)
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Profile not found.");
 
-        return profileService.update(userId, profile);
+        profileService.delete(userId);
+        return ResponseEntity.noContent().build();
     }
 }
