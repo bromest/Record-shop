@@ -137,6 +137,11 @@ function showCart()
     cartService.loadCartPage();
 }
 
+function showOrders(highlightOrderId = null)
+{
+    ordersService.loadOrders(highlightOrderId);
+}
+
 function clearCart()
 {
     cartService.clearCart();

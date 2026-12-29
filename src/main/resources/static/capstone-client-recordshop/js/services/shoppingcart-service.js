@@ -223,7 +223,7 @@ class ShoppingCartService {
                 };
 
                 this.updateCartDisplay();
-                this.loadCartPage();
+                showOrders(response.data.orderId);
 
                 const data = {
                     message: `Order #${response.data.orderId} placed successfully!`
