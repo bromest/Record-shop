@@ -61,16 +61,12 @@ public class ProfileController
         return profileService.update(userId, profile);
     }
 
-    // DELETE /profile - deletes the logged-in user's profile (204 No Content, 404 if missing)
+    // DELETE /profile - deletes the entire user account and all related data (204 No Content)
     @DeleteMapping("")
     public ResponseEntity<Void> deleteProfile(Principal principal)
     {
         int userId = getCurrentUserId(principal);
-
-        if (profileService.getByUserId(userId) == null)
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Profile not found.");
-
-        profileService.delete(userId);
+        userService.deleteAccount(userId);
         return ResponseEntity.noContent().build();
     }
 }

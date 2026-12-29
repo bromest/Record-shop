@@ -8,4 +8,5 @@ import org.yearup.models.OrderLineItem;
 @Repository
 public interface OrderLineItemRepository extends JpaRepository<OrderLineItem, Integer>
 {
+    void deleteByOrderId(int orderId);
 }
