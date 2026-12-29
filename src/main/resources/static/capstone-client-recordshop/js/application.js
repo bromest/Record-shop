@@ -77,6 +77,36 @@ function cancelProfileEdit()
     profileService.render(profileService.profile, false);
 }
 
+function clearProfileForm()
+{
+    ["firstName", "lastName", "phone", "email", "address", "city", "state", "zip"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+    });
+}
+
+function showDeleteProfileModal()
+{
+    templateBuilder.build("delete-profile-modal", {}, "login");
+}
+
+function updateDeleteConfirmButton()
+{
+    const input = document.getElementById("delete-confirm-input");
+    const btn = document.getElementById("confirm-delete-profile-btn");
+    if (!input || !btn) return;
+
+    btn.disabled = input.value.trim().toLowerCase() !== "delete";
+}
+
+function confirmDeleteProfile()
+{
+    const input = document.getElementById("delete-confirm-input");
+    if (!input || input.value.trim().toLowerCase() !== "delete") return;
+
+    profileService.deleteProfile();
+}
+
 function saveProfile()
 {
     const firstName = document.getElementById("firstName").value;
