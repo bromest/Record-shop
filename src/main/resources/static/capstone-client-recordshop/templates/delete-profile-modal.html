@@ -1,0 +1,23 @@
+<div id="delete-profile-modal" class="modal">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Delete profile</h5>
+        <button type="button" class="btn-close" onclick="hideModalForm()" data-bs-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="mb-3">This permanently removes your saved profile information. Type <strong>delete</strong> below to confirm.</p>
+        <div class="form-floating">
+          <input type="text" class="form-control" id="delete-confirm-input" placeholder="delete" oninput="updateDeleteConfirmButton()">
+          <label for="delete-confirm-input">Type delete to confirm</label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="hideModalForm()">Cancel</button>
+        <button id="confirm-delete-profile-btn" type="button" class="btn btn-danger" disabled onclick="confirmDeleteProfile()">Delete profile</button>
+      </div>
+    </div>
+  </div>
+</div>

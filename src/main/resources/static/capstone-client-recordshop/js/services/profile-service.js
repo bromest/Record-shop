@@ -66,6 +66,13 @@ class ProfileService
                  this.render(response.data, false);
              })
              .catch(error => {
+                 if (error.response && error.response.status === 404)
+                 {
+                     // No profile row yet (or previously deleted): show empty Save form
+                     this.render({}, true);
+                     return;
+                 }
+
                  const data = {
                      error: "Load profile failed."
                  };
@@ -97,6 +104,30 @@ class ProfileService
 
                  templateBuilder.append("error", data, "errors")
              })
+    }
+
+    deleteProfile()
+    {
+        const url = `${config.baseUrl}/profile`;
+
+        axios.delete(url)
+             .then(() => {
+                 hideModalForm();
+                 this.render({}, true);
+
+                 const data = {
+                     message: "Profile deleted."
+                 };
+
+                 templateBuilder.append("message", data, "errors");
+             })
+             .catch(error => {
+                 const data = {
+                     error: "Delete profile failed."
+                 };
+
+                 templateBuilder.append("error", data, "errors");
+             });
     }
 }
 
