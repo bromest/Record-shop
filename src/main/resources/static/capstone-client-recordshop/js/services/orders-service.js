@@ -19,6 +19,29 @@ class OrdersService
             });
     }
 
+    deleteOrder(orderId)
+    {
+        const url = `${config.baseUrl}/orders/${orderId}`;
+
+        axios.delete(url)
+            .then(() => {
+                this.loadOrders();
+
+                const data = {
+                    message: `Order #${orderId} deleted. A refund has been issued.`
+                };
+
+                templateBuilder.append("message", data, "errors");
+            })
+            .catch(error => {
+                const data = {
+                    error: "Delete order failed."
+                };
+
+                templateBuilder.append("error", data, "errors");
+            });
+    }
+
     renderOrders(orders, highlightOrderId)
     {
         const main = document.getElementById("main");
@@ -63,17 +86,29 @@ class OrdersService
             }
 
             const topRow = document.createElement("div");
-            topRow.classList.add("d-flex", "flex-wrap", "justify-content-between", "align-items-baseline", "gap-2");
+            topRow.classList.add("d-flex", "flex-wrap", "justify-content-between", "align-items-center", "gap-2");
+
+            const titleGroup = document.createElement("div");
+            titleGroup.classList.add("d-flex", "flex-wrap", "align-items-baseline", "gap-2");
             const title = document.createElement("h4");
             title.classList.add("m-0");
             title.innerText = `Order #${order.orderId}`;
-            topRow.appendChild(title);
+            titleGroup.appendChild(title);
 
             const dateText = document.createElement("span");
             dateText.style.color = "var(--slate)";
             dateText.style.fontSize = "0.875rem";
             dateText.innerText = order.date ? new Date(order.date).toLocaleString() : "";
-            topRow.appendChild(dateText);
+            titleGroup.appendChild(dateText);
+            topRow.appendChild(titleGroup);
+
+            const deleteBtn = document.createElement("button");
+            deleteBtn.type = "button";
+            deleteBtn.classList.add("btn", "btn-danger", "btn-sm");
+            deleteBtn.innerText = "Delete order";
+            deleteBtn.addEventListener("click", () => this.deleteOrder(order.orderId));
+            topRow.appendChild(deleteBtn);
+
             card.appendChild(topRow);
 
             const address = document.createElement("div");
