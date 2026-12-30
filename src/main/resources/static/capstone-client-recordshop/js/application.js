@@ -180,7 +180,7 @@ function setMaxPrice(control)
     const label = document.getElementById("max-price-display")
     label.innerText = control.value;
 
-    const value = control.value != 500 ? control.value : "";
+    const value = control.value != 2000 ? control.value : "";
     productService.addMaxPriceFilter(value)
     productService.search();
 
@@ -234,9 +234,9 @@ function resetFilters()
     if (cat) cat.value = "0";
     if (sub) sub.value = "";
     if (min) min.value = "0";
-    if (max) max.value = "500";
+    if (max) max.value = "2000";
     if (minDisplay) minDisplay.innerText = "0";
-    if (maxDisplay) maxDisplay.innerText = "500";
+    if (maxDisplay) maxDisplay.innerText = "2000";
 
     productService.clearCategoryFilter();
     productService.clearSubcategoryFilter();
