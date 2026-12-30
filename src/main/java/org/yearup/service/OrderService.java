@@ -15,7 +15,9 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-// Business logic for converting a user's shopping cart into a persisted order
+/**
+ * Business logic for checkout, order history retrieval, and order deletion.
+ */
 @Service
 public class OrderService
 {
@@ -25,6 +27,15 @@ public class OrderService
     private final ProfileService profileService;
     private final ProductService productService;
 
+    /**
+     * Creates a new OrderService.
+     *
+     * @param orderRepository repository for {@code orders}
+     * @param orderLineItemRepository repository for {@code order_line_items}
+     * @param shoppingCartService service for reading and clearing the user's cart
+     * @param profileService service for reading shipping address details
+     * @param productService service for enriching order line items with product info
+     */
     public OrderService(OrderRepository orderRepository,
                         OrderLineItemRepository orderLineItemRepository,
                         ShoppingCartService shoppingCartService,
@@ -38,8 +49,12 @@ public class OrderService
         this.productService = productService;
     }
 
-    // run order creation, line item inserts, and cart clearing atomically
-    // (if any step fails, Spring rolls back the entire transaction)
+    /**
+     * Converts a user's shopping cart into a persisted order and clears the cart atomically.
+     *
+     * @param userId ID of the user checking out
+     * @return the newly created {@link Order}
+     */
     @Transactional
     public Order checkout(int userId)
     {
@@ -85,7 +100,12 @@ public class OrderService
         return savedOrder;
     }
 
-    // Load all orders for a user (newest first) with line item product details and totals
+    /**
+     * Loads all orders for a user (newest first) with line-item product details and totals.
+     *
+     * @param userId ID of the user
+     * @return list of {@link OrderSummaryDto} instances
+     */
     public List<OrderSummaryDto> getOrdersByUserId(int userId)
     {
         List<Order> orders = new ArrayList<>(orderRepository.findByUserId(userId));
@@ -137,7 +157,12 @@ public class OrderService
         return summaries;
     }
 
-    // Delete a single order owned by the user (removes line items first for FK safety)
+    /**
+     * Deletes a single order owned by the given user (removes line items first for FK safety).
+     *
+     * @param userId ID of the requesting user
+     * @param orderId ID of the order to delete
+     */
     @Transactional
     public void deleteOrder(int userId, int orderId)
     {

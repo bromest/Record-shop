@@ -6,7 +6,9 @@ import org.yearup.models.Order;
 
 import java.util.List;
 
-// Spring Data JPA repository for CRUD operations on the orders table
+/**
+ * Spring Data JPA repository for CRUD operations on the {@code orders} table.
+ */
 @Repository
 public interface OrderRepository extends JpaRepository<Order, Integer>
 {

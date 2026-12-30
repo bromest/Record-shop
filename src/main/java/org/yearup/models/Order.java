@@ -5,7 +5,9 @@ import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-// JPA entity mapped to the "orders" table (one row per completed checkout)
+/**
+ * JPA entity mapped to the {@code orders} table (one row per completed checkout).
+ */
 @Entity
 @Table(name = "orders")
 public class Order

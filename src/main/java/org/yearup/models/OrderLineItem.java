@@ -4,7 +4,9 @@ import jakarta.persistence.*;
 
 import java.math.BigDecimal;
 
-// JPA entity mapped to the "order_line_items" table (one row per product in an order)
+/**
+ * JPA entity mapped to the {@code order_line_items} table (one row per product in an order).
+ */
 @Entity
 @Table(name = "order_line_items")
 public class OrderLineItem

@@ -13,27 +13,38 @@ import org.yearup.service.UserService;
 
 import java.security.Principal;
 
-// REST controller for http://localhost:8080/cart
-// only logged in users should have access to these actions
+/**
+ * REST controller for the authenticated user's shopping cart at {@code /cart}.
+ */
 @RestController
 @RequestMapping("cart")
 @CrossOrigin
 @PreAuthorize("isAuthenticated()")
 public class ShoppingCartController
 {
-    // a shopping cart controller depends on the service layer
     private final ShoppingCartService shoppingCartService;
     private final UserService userService;
 
+    /**
+     * Creates a new ShoppingCartController.
+     *
+     * @param shoppingCartService service managing cart persistence
+     * @param userService service resolving authenticated users
+     */
     public ShoppingCartController(ShoppingCartService shoppingCartService, UserService userService)
     {
         this.shoppingCartService = shoppingCartService;
         this.userService = userService;
     }
 
+    /**
+     * Resolves the authenticated JWT principal to a database user ID.
+     *
+     * @param principal authenticated security principal
+     * @return the user's database ID
+     */
     private int getCurrentUserId(Principal principal)
     {
-        // get the currently logged in username and find the database user
         String userName = principal.getName();
         User user = userService.getByUserName(userName);
 
@@ -43,19 +54,26 @@ public class ShoppingCartController
         return user.getId();
     }
 
-    // each method in this controller requires a Principal object as a parameter
+    /**
+     * Returns all items currently in the authenticated user's cart.
+     *
+     * @param principal authenticated security principal
+     * @return the user's shopping cart
+     */
     @GetMapping("")
     public ShoppingCart getCart(Principal principal)
     {
         int userId = getCurrentUserId(principal);
-
-        // use the shoppingCartService to get all items in the cart and return the cart
         return shoppingCartService.getByUserId(userId);
     }
 
-    // POST method to add a product to the cart:
-    // https://localhost:8080/cart/products/15  (15 is the productId to be added)
-    // returns the updated cart with status 201 Created
+    /**
+     * Adds a product to the cart (or increments its quantity if already present).
+     *
+     * @param principal authenticated security principal
+     * @param productId ID of the product to add
+     * @return 201 Created with the updated shopping cart
+     */
     @PostMapping("products/{productId}")
     public ResponseEntity<ShoppingCart> addProductToCart(Principal principal, @PathVariable int productId)
     {
@@ -64,9 +82,14 @@ public class ShoppingCartController
         return ResponseEntity.status(HttpStatus.CREATED).body(updatedCart);
     }
 
-    // PUT method to update an existing product in the cart:
-    // https://localhost:8080/cart/products/15  (15 is the productId to be updated)
-    // the BODY should be a ShoppingCartItem - quantity is the only value that will be updated; return the cart (200 OK)
+    /**
+     * Updates the quantity of an existing product in the user's cart.
+     *
+     * @param principal authenticated security principal
+     * @param productId ID of the product to update
+     * @param item request body supplying the new quantity
+     * @return the updated cart, or 404 if the product is not in the cart
+     */
     @PutMapping("products/{productId}")
     public ShoppingCart updateProductInCart(Principal principal,
                                             @PathVariable int productId,
@@ -81,8 +104,12 @@ public class ShoppingCartController
         return updatedCart;
     }
 
-    // DELETE method to clear all products from the current user's cart:
-    // https://localhost:8080/cart  - returns the (now empty) cart so the front end can refresh it (200 OK)
+    /**
+     * Removes all items from the authenticated user's cart.
+     *
+     * @param principal authenticated security principal
+     * @return the now-empty shopping cart
+     */
     @DeleteMapping("")
     public ShoppingCart clearCart(Principal principal)
     {

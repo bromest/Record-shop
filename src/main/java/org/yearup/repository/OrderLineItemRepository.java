@@ -6,7 +6,9 @@ import org.yearup.models.OrderLineItem;
 
 import java.util.List;
 
-// Spring Data JPA repository for CRUD operations on the order_line_items table
+/**
+ * Spring Data JPA repository for CRUD operations on the {@code order_line_items} table.
+ */
 @Repository
 public interface OrderLineItemRepository extends JpaRepository<OrderLineItem, Integer>
 {

@@ -12,8 +12,9 @@ import org.yearup.service.UserService;
 
 import java.security.Principal;
 
-// REST controller for http://localhost:8080/profile
-// only logged in users can view or update their own profile
+/**
+ * REST controller for viewing, updating, and deleting the authenticated user's profile/account at {@code /profile}.
+ */
 @RestController
 @RequestMapping("profile")
 @CrossOrigin
@@ -23,13 +24,24 @@ public class ProfileController
     private final ProfileService profileService;
     private final UserService userService;
 
+    /**
+     * Creates a new ProfileController.
+     *
+     * @param profileService service managing profile persistence
+     * @param userService service managing user lookup and full account deletion
+     */
     public ProfileController(ProfileService profileService, UserService userService)
     {
         this.profileService = profileService;
         this.userService = userService;
     }
 
-    // Resolves the authenticated username from the JWT Principal to its database user_id
+    /**
+     * Resolves the authenticated JWT principal to a database user ID.
+     *
+     * @param principal authenticated security principal
+     * @return the user's database ID
+     */
     private int getCurrentUserId(Principal principal)
     {
         User user = userService.getByUserName(principal.getName());
@@ -40,7 +52,12 @@ public class ProfileController
         return user.getId();
     }
 
-    // GET /profile - returns the logged-in user's profile (404 if missing)
+    /**
+     * Returns the authenticated user's profile.
+     *
+     * @param principal authenticated security principal
+     * @return the user's profile, or 404 if not found
+     */
     @GetMapping("")
     public Profile getProfile(Principal principal)
     {
@@ -53,7 +70,13 @@ public class ProfileController
         return profile;
     }
 
-    // PUT /profile - updates the logged-in user's profile (creates a row if previously deleted)
+    /**
+     * Updates the authenticated user's profile (creating a row if previously deleted).
+     *
+     * @param principal authenticated security principal
+     * @param profile updated profile payload
+     * @return the saved profile
+     */
     @PutMapping("")
     public Profile updateProfile(Principal principal, @RequestBody Profile profile)
     {
@@ -61,7 +84,12 @@ public class ProfileController
         return profileService.update(userId, profile);
     }
 
-    // DELETE /profile - deletes the entire user account and all related data (204 No Content)
+    /**
+     * Deletes the authenticated user's entire account, profile, cart, and order history.
+     *
+     * @param principal authenticated security principal
+     * @return 204 No Content
+     */
     @DeleteMapping("")
     public ResponseEntity<Void> deleteProfile(Principal principal)
     {

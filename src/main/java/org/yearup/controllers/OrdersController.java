@@ -14,8 +14,9 @@ import org.yearup.service.UserService;
 import java.security.Principal;
 import java.util.List;
 
-// REST controller for http://localhost:8080/orders
-// only logged in users can check out their own cart or view their orders
+/**
+ * REST controller for viewing, placing, and deleting the authenticated user's orders at {@code /orders}.
+ */
 @RestController
 @RequestMapping("orders")
 @CrossOrigin
@@ -25,13 +26,24 @@ public class OrdersController
     private final OrderService orderService;
     private final UserService userService;
 
+    /**
+     * Creates a new OrdersController.
+     *
+     * @param orderService service handling order creation, lookup, and deletion
+     * @param userService service resolving authenticated users
+     */
     public OrdersController(OrderService orderService, UserService userService)
     {
         this.orderService = orderService;
         this.userService = userService;
     }
 
-    // GET /orders - returns the logged-in user's order history (newest first)
+    /**
+     * Returns the authenticated user's order history, newest first.
+     *
+     * @param principal authenticated security principal
+     * @return list of order summaries with line items and totals
+     */
     @GetMapping("")
     public List<OrderSummaryDto> getOrders(Principal principal)
     {
@@ -42,11 +54,15 @@ public class OrdersController
         return orderService.getOrdersByUserId(user.getId());
     }
 
-    // POST /orders - converts the logged-in user's cart into an order and returns 201 Created
+    /**
+     * Converts the authenticated user's shopping cart into a persisted order.
+     *
+     * @param principal authenticated security principal
+     * @return 201 Created with the saved order
+     */
     @PostMapping("")
     public ResponseEntity<Order> checkout(Principal principal)
     {
-        // Resolve the authenticated username from the JWT Principal to a database user ID
         User user = userService.getByUserName(principal.getName());
         if (user == null)
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
@@ -55,7 +71,13 @@ public class OrdersController
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
-    // DELETE /orders/{orderId} - deletes one of the logged-in user's orders (204 No Content)
+    /**
+     * Deletes an order owned by the authenticated user.
+     *
+     * @param principal authenticated security principal
+     * @param orderId ID of the order to delete
+     * @return 204 No Content
+     */
     @DeleteMapping("{orderId}")
     public ResponseEntity<Void> deleteOrder(Principal principal, @PathVariable int orderId)
     {

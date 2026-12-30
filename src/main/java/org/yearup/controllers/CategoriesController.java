@@ -12,7 +12,9 @@ import org.yearup.service.ProductService;
 
 import java.util.List;
 
-// REST controller for http://localhost:8080/categories
+/**
+ * REST controller for managing product categories at {@code /categories}.
+ */
 @RestController
 @RequestMapping("categories")
 @CrossOrigin
@@ -21,26 +23,40 @@ public class CategoriesController
     private final CategoryService categoryService;
     private final ProductService productService;
 
-    // constructor injection for categoryService and productService
+    /**
+     * Creates a new CategoriesController with injected services.
+     *
+     * @param categoryService service for category CRUD operations
+     * @param productService service for retrieving products in a category
+     */
     public CategoriesController(CategoryService categoryService, ProductService productService)
     {
         this.categoryService = categoryService;
         this.productService = productService;
     }
 
+    /**
+     * Returns all product categories.
+     *
+     * @return list of all categories
+     */
     @GetMapping("")
     @PreAuthorize("permitAll()")
     public List<Category> getAll()
     {
-        // find and return all categories
         return categoryService.getAllCategories();
     }
 
+    /**
+     * Returns a single category by ID.
+     *
+     * @param id category identifier
+     * @return the matching category, or 404 if not found
+     */
     @GetMapping("{id}")
     @PreAuthorize("permitAll()")
     public Category getById(@PathVariable int id)
     {
-        // get the category by id
         Category category = categoryService.getById(id);
 
         if (category == null)
@@ -49,27 +65,40 @@ public class CategoriesController
         return category;
     }
 
-    // the url to return all products in category 1 would look like this
-    // https://localhost:8080/categories/1/products
+    /**
+     * Returns all products belonging to a category (e.g. {@code /categories/1/products}).
+     *
+     * @param categoryId category identifier
+     * @return list of products in the category
+     */
     @GetMapping("{categoryId}/products")
     @PreAuthorize("permitAll()")
     public List<Product> getProductsById(@PathVariable int categoryId)
     {
-        // get a list of products by categoryId
         return productService.listByCategoryId(categoryId);
     }
 
-    // only an ADMIN can call this function
+    /**
+     * Creates a new category (admin only).
+     *
+     * @param category category payload to insert
+     * @return 201 Created with the saved category
+     */
     @PostMapping("")
     @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Category> addCategory(@RequestBody Category category)
     {
-        // insert the category and return it with status 201 Created
         Category saved = categoryService.create(category);
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
 
-    // only an ADMIN can call this function
+    /**
+     * Updates an existing category by ID (admin only).
+     *
+     * @param id category identifier
+     * @param category updated category data
+     * @return the updated category, or 404 if not found
+     */
     @PutMapping("{id}")
     @PreAuthorize("hasRole('ROLE_ADMIN')")
     public Category updateCategory(@PathVariable int id, @RequestBody Category category)
@@ -77,11 +106,15 @@ public class CategoriesController
         if (categoryService.getById(id) == null)
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
 
-        // update the category by id and return the updated category (200 OK)
         return categoryService.update(id, category);
     }
 
-    // only an ADMIN can call this function
+    /**
+     * Deletes a category by ID (admin only).
+     *
+     * @param id category identifier
+     * @return 204 No Content, or 404 if not found
+     */
     @DeleteMapping("{id}")
     @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Void> deleteCategory(@PathVariable int id)
@@ -89,7 +122,6 @@ public class CategoriesController
         if (categoryService.getById(id) == null)
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
 
-        // delete the category by id and return status 204 No Content
         categoryService.delete(id);
         return ResponseEntity.noContent().build();
     }

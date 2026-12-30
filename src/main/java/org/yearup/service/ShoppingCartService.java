@@ -10,23 +10,35 @@ import org.yearup.repository.ShoppingCartRepository;
 
 import java.util.List;
 
-// Business logic for loading, adding, updating, and clearing a user's shopping cart
+/**
+ * Business logic for loading, adding, updating, and clearing a user's shopping cart.
+ */
 @Service
 public class ShoppingCartService
 {
-    // a shopping cart is built from cart rows plus a product lookup for each row
     private final ShoppingCartRepository shoppingCartRepository;
     private final ProductService productService;
 
+    /**
+     * Creates a new ShoppingCartService.
+     *
+     * @param shoppingCartRepository repository for cart row persistence
+     * @param productService service for enriching cart rows with product details
+     */
     public ShoppingCartService(ShoppingCartRepository shoppingCartRepository, ProductService productService)
     {
         this.shoppingCartRepository = shoppingCartRepository;
         this.productService = productService;
     }
 
+    /**
+     * Loads a user's cart rows and attaches full product details for each item.
+     *
+     * @param userId ID of the user
+     * @return the populated {@link ShoppingCart}
+     */
     public ShoppingCart getByUserId(int userId)
     {
-        // load the user's cart rows, look up each product, and build the ShoppingCart
         ShoppingCart cart = new ShoppingCart();
         List<CartItem> rows = shoppingCartRepository.findByUserId(userId);
 
@@ -45,13 +57,19 @@ public class ShoppingCartService
         return cart;
     }
 
+    /**
+     * Adds a product with quantity {@code 1}, or increments the quantity if already in the cart.
+     *
+     * @param userId ID of the user
+     * @param productId ID of the product to add
+     * @return the updated shopping cart
+     */
     public ShoppingCart addProduct(int userId, int productId)
     {
         CartItem existing = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
 
         if (existing == null)
         {
-            // insert a new row with quantity 1
             CartItem newItem = new CartItem();
             newItem.setUserId(userId);
             newItem.setProductId(productId);
@@ -60,7 +78,6 @@ public class ShoppingCartService
         }
         else
         {
-            // increment quantity when product is already in the cart
             existing.setQuantity(existing.getQuantity() + 1);
             shoppingCartRepository.save(existing);
         }
@@ -68,6 +85,14 @@ public class ShoppingCartService
         return getByUserId(userId);
     }
 
+    /**
+     * Updates the quantity of an existing cart item; deletes the row when quantity is {@code <= 0}.
+     *
+     * @param userId ID of the user
+     * @param productId ID of the product to update
+     * @param quantity new quantity
+     * @return the updated cart, or {@code null} if the item is not in the cart
+     */
     public ShoppingCart updateProductQuantity(int userId, int productId, int quantity)
     {
         CartItem existing = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
@@ -88,7 +113,12 @@ public class ShoppingCartService
         return getByUserId(userId);
     }
 
-    // Spring Data requires a transaction to run a derived delete
+    /**
+     * Removes all items from a user's cart inside a transaction.
+     *
+     * @param userId ID of the user
+     * @return an empty {@link ShoppingCart}
+     */
     @Transactional
     public ShoppingCart clearCart(int userId)
     {

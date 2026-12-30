@@ -13,6 +13,9 @@ import org.yearup.repository.UserRepository;
 
 import java.util.List;
 
+/**
+ * Business logic for user accounts, authentication lookup, and cascading account deletion.
+ */
 @Service
 public class UserService
 {
@@ -68,7 +71,12 @@ public class UserService
         return userRepository.save(user);
     }
 
-    // Delete the entire user account and all related data in foreign-key order
+    /**
+     * Deletes the entire user account and all related rows in foreign-key order
+     * ({@code order_line_items} -&gt; {@code orders} -&gt; {@code shopping_cart} -&gt; {@code profiles} -&gt; {@code users}).
+     *
+     * @param userId ID of the user account to permanently delete
+     */
     @Transactional
     public void deleteAccount(int userId)
     {

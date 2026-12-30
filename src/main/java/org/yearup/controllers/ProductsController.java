@@ -11,7 +11,9 @@ import org.yearup.service.ProductService;
 import java.math.BigDecimal;
 import java.util.List;
 
-// REST controller for http://localhost:8080/products
+/**
+ * REST controller for searching and managing store products at {@code /products}.
+ */
 @RestController
 @RequestMapping("products")
 @CrossOrigin
@@ -19,12 +21,25 @@ public class ProductsController
 {
     private final ProductService productService;
 
+    /**
+     * Creates a new ProductsController.
+     *
+     * @param productService service handling product operations
+     */
     public ProductsController(ProductService productService)
     {
         this.productService = productService;
     }
 
-    // GET /products - public search with optional cat, minPrice, maxPrice, and subCategory filters
+    /**
+     * Searches products using optional filter query parameters.
+     *
+     * @param categoryId optional category ID filter
+     * @param minPrice optional minimum price filter
+     * @param maxPrice optional maximum price filter
+     * @param subCategory optional subcategory/genre filter
+     * @return list of matching products
+     */
     @GetMapping("")
     @PreAuthorize("permitAll()")
     public List<Product> search(@RequestParam(name="cat", required = false) Integer categoryId,
@@ -35,7 +50,12 @@ public class ProductsController
         return productService.search(categoryId, minPrice, maxPrice, subCategory);
     }
 
-    // GET /products/{id} - public lookup of a single product (404 if missing)
+    /**
+     * Returns a single product by ID.
+     *
+     * @param id product identifier
+     * @return the matching product, or 404 if not found
+     */
     @GetMapping("{id}")
     @PreAuthorize("permitAll()")
     public Product getById(@PathVariable int id)
@@ -48,7 +68,12 @@ public class ProductsController
         return product;
     }
 
-    // POST /products - admin only; creates a product and returns 201 Created
+    /**
+     * Creates a new product (admin only).
+     *
+     * @param product product payload to insert
+     * @return 201 Created with the saved product
+     */
     @PostMapping()
     @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Product> addProduct(@RequestBody Product product)
@@ -57,7 +82,13 @@ public class ProductsController
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
 
-    // PUT /products/{id} - admin only; updates all fields of an existing product
+    /**
+     * Updates an existing product by ID (admin only).
+     *
+     * @param id product identifier
+     * @param product updated product data
+     * @return the updated product, or 404 if not found
+     */
     @PutMapping("{id}")
     @PreAuthorize("hasRole('ROLE_ADMIN')")
     public Product updateProduct(@PathVariable int id, @RequestBody Product product)
@@ -68,7 +99,12 @@ public class ProductsController
         return productService.update(id, product);
     }
 
-    // DELETE /products/{id} - admin only; deletes a product and returns 204 No Content
+    /**
+     * Deletes a product by ID (admin only).
+     *
+     * @param id product identifier
+     * @return 204 No Content, or 404 if not found
+     */
     @DeleteMapping("{id}")
     @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Void> deleteProduct(@PathVariable int id)

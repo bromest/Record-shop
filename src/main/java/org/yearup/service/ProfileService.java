@@ -4,30 +4,53 @@ import org.springframework.stereotype.Service;
 import org.yearup.models.Profile;
 import org.yearup.repository.ProfileRepository;
 
-// Business logic for creating, retrieving, and updating customer profiles
+/**
+ * Business logic for creating, retrieving, updating, and deleting customer profiles.
+ */
 @Service
 public class ProfileService
 {
     private final ProfileRepository profileRepository;
 
+    /**
+     * Creates a new ProfileService.
+     *
+     * @param profileRepository repository for profile persistence
+     */
     public ProfileService(ProfileRepository profileRepository)
     {
         this.profileRepository = profileRepository;
     }
 
-    // Insert a new profile (called automatically during user registration)
+    /**
+     * Inserts a new profile row (called automatically during user registration).
+     *
+     * @param profile profile to save
+     * @return the persisted profile
+     */
     public Profile create(Profile profile)
     {
         return profileRepository.save(profile);
     }
 
-    // Load a user's profile by user_id (returns null when not found)
+    /**
+     * Loads a user's profile by {@code userId}.
+     *
+     * @param userId ID of the user
+     * @return the matching profile, or {@code null} when not found
+     */
     public Profile getByUserId(int userId)
     {
         return profileRepository.findById(userId).orElse(null);
     }
 
-    // Update all profile fields for the given user_id (or create if previously deleted)
+    /**
+     * Updates all profile fields for a user, creating a fresh row if previously deleted.
+     *
+     * @param userId ID of the user
+     * @param profile updated profile values
+     * @return the saved profile
+     */
     public Profile update(int userId, Profile profile)
     {
         Profile existing = profileRepository.findById(userId).orElseGet(() -> {
@@ -46,7 +69,11 @@ public class ProfileService
         return profileRepository.save(existing);
     }
 
-    // Delete a user's profile row by user_id
+    /**
+     * Deletes a user's profile row by {@code userId}.
+     *
+     * @param userId ID of the user
+     */
     public void delete(int userId)
     {
         profileRepository.deleteById(userId);

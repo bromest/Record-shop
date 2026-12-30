@@ -5,7 +5,9 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-// API response DTO combining an Order header with its line items and computed total
+/**
+ * API response DTO combining an {@link Order} header with its line items and computed total.
+ */
 public class OrderSummaryDto
 {
     private int orderId;
