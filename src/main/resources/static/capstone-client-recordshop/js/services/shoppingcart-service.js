@@ -33,9 +33,12 @@ class ShoppingCartService {
                 }
             })
             .catch(error => {
+                const msg = (error.response && error.response.data && error.response.data.message)
+                    ? error.response.data.message
+                    : "Add to cart failed.";
 
                 const data = {
-                    error: "Add to cart failed."
+                    error: msg
                 };
 
                 templateBuilder.append("error", data, "errors")
@@ -178,14 +181,31 @@ class ShoppingCartService {
         const qtySpan = document.createElement("span");
         qtySpan.innerText = `Quantity: ${item.quantity}`;
 
+        const maxStock = Number(item.product.stock || 0);
+        const atStockLimit = item.quantity >= maxStock;
+
         const plusBtn = document.createElement("button");
         plusBtn.classList.add("btn", "btn-sm", "btn-outline-secondary");
         plusBtn.innerText = "+";
+        plusBtn.disabled = atStockLimit;
+        if (atStockLimit)
+        {
+            plusBtn.title = "Max stock reached";
+        }
         plusBtn.addEventListener("click", () => this.updateQuantity(item.product.productId, item.quantity + 1));
 
         quantityDiv.appendChild(minusBtn);
         quantityDiv.appendChild(qtySpan);
         quantityDiv.appendChild(plusBtn);
+
+        if (atStockLimit)
+        {
+            const limitNote = document.createElement("span");
+            limitNote.classList.add("text-muted", "small", "ms-2");
+            limitNote.innerText = `Max stock (${maxStock})`;
+            quantityDiv.appendChild(limitNote);
+        }
+
         outerDiv.appendChild(quantityDiv)
 
 
@@ -203,8 +223,12 @@ class ShoppingCartService {
                 this.loadCartPage();
             })
             .catch(error => {
+                const msg = (error.response && error.response.data && error.response.data.message)
+                    ? error.response.data.message
+                    : "Update quantity failed.";
+
                 const data = {
-                    error: "Update quantity failed."
+                    error: msg
                 };
 
                 templateBuilder.append("error", data, "errors");
