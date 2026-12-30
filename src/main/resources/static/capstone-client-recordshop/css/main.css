@@ -21,10 +21,10 @@
 
 body
 {
-    background-color: var(--paper);
+    background-color: #1E1D1A;
     background-image:
-        radial-gradient(circle at 92% 16%, transparent 0 92px, rgba(24, 24, 22, 0.055) 93px 94px, transparent 95px 118px, rgba(24, 24, 22, 0.045) 119px 120px, transparent 121px 146px, rgba(24, 24, 22, 0.05) 147px 148px, transparent 149px 176px, rgba(24, 24, 22, 0.04) 177px 178px, transparent 179px 210px, rgba(24, 24, 22, 0.035) 211px 212px, transparent 213px),
-        radial-gradient(circle at 6% 88%, transparent 0 70px, rgba(30, 78, 121, 0.055) 71px 72px, transparent 73px 96px, rgba(30, 78, 121, 0.045) 97px 98px, transparent 99px 124px, rgba(30, 78, 121, 0.04) 125px 126px, transparent 127px 154px, rgba(24, 24, 22, 0.03) 155px 156px, transparent 157px);
+        radial-gradient(circle at 92% 16%, transparent 0 92px, rgba(229, 169, 60, 0.08) 93px 94px, transparent 95px 120px, rgba(255, 255, 255, 0.05) 121px 122px, transparent 123px 150px, rgba(255, 255, 255, 0.04) 151px 152px, transparent 153px 184px, rgba(255, 255, 255, 0.035) 185px 186px, transparent 187px),
+        radial-gradient(circle at 6% 88%, transparent 0 70px, rgba(229, 169, 60, 0.07) 71px 72px, transparent 73px 98px, rgba(255, 255, 255, 0.045) 99px 100px, transparent 101px 128px, rgba(255, 255, 255, 0.035) 129px 130px, transparent 131px);
     background-attachment: fixed;
     color: var(--ink);
     font-family: var(--font-body);
@@ -182,8 +182,9 @@ header .cart #cart-items.popping
     padding: 22px 24px;
     background-color: var(--ink);
     color: var(--paper);
-    border: 1px solid var(--ink);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 2px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
 }
 
 .hero-eyebrow
@@ -934,7 +935,45 @@ main > .content-form .cart-header
     justify-content: space-between;
     align-items: center;
     padding-bottom: 10px;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid rgba(246, 244, 238, 0.22);
+}
+
+main > .content-form .cart-header h1,
+main > .content-form > h1
+{
+    color: var(--paper);
+}
+
+main > .content-form .cart-header .btn-outline-secondary
+{
+    color: var(--paper);
+    border-color: rgba(246, 244, 238, 0.45);
+}
+
+main > .content-form .cart-header .btn-outline-secondary:hover
+{
+    background-color: rgba(246, 244, 238, 0.14);
+    border-color: var(--paper);
+    color: #FFFFFF;
+}
+
+main > .content-form .cart-header .btn-danger
+{
+    color: #FCA5A5;
+    border-color: #F87171;
+}
+
+main > .content-form .cart-header .btn-danger:hover
+{
+    background-color: var(--danger);
+    border-color: var(--danger);
+    color: #FFFFFF;
+}
+
+main > .content-form > .cart-total,
+main > .content-form > .cart-total h3
+{
+    color: var(--paper);
 }
 
 main > .content-form .cart-item
