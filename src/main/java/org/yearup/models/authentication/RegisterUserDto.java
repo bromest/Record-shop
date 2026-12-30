@@ -18,7 +18,6 @@ public class RegisterUserDto {
     private String password;
     @NotEmpty
     private String confirmPassword;
-    @NotEmpty(message = "Please select a role for this user.")
     private String role;
 
     public String getUsername() {

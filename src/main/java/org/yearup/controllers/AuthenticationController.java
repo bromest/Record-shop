@@ -68,6 +68,12 @@ public class AuthenticationController {
         }
     }
 
+    /**
+     * Registers a new user account and creates an empty profile for it.
+     *
+     * @param newUser registration request payload containing username, password, confirmPassword, and optional role
+     * @return 201 Created with the newly saved user
+     */
     @ResponseStatus(HttpStatus.CREATED)
     @RequestMapping(value = "/register", method = RequestMethod.POST)
     public ResponseEntity<User> register(@Valid @RequestBody RegisterUserDto newUser) {
@@ -85,8 +91,17 @@ public class AuthenticationController {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Passwords do not match.");
         }
 
+        // Only an authenticated admin may assign a role; everyone else becomes a regular USER
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        boolean callerIsAdmin = auth != null && auth.getAuthorities().stream()
+                .anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"));
+
+        String role = (callerIsAdmin && newUser.getRole() != null && !newUser.getRole().isBlank())
+                ? newUser.getRole()
+                : "USER";
+
         // create user
-        User user = userService.create(new User(0, newUser.getUsername(), newUser.getPassword(), newUser.getRole()));
+        User user = userService.create(new User(0, newUser.getUsername(), newUser.getPassword(), role));
 
         // create profile
         Profile profile = new Profile();
