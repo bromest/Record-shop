@@ -78,7 +78,12 @@ class UserService {
                 loggedout: !this.isLoggedIn()
             };
 
-        templateBuilder.build('header', user, 'header-user');
+        templateBuilder.build('header', user, 'header-user', () => {
+            if (typeof setActiveNav === "function")
+            {
+                setActiveNav(typeof currentNav !== "undefined" ? currentNav : "home");
+            }
+        });
     }
 
     register (username, password, confirm)

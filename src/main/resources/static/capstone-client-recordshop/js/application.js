@@ -54,9 +54,26 @@ function showImageDetailForm(product, imageUrl)
     templateBuilder.build('image-detail',imageDetail,'login')
 }
 
+let currentNav = "home";
+
+function setActiveNav(nav)
+{
+    currentNav = nav || "home";
+    document.querySelectorAll("header [data-nav]").forEach(el => {
+        const isActive = el.dataset.nav === currentNav;
+        el.classList.toggle("active", isActive);
+        if (el.tagName === "A")
+        {
+            if (isActive) el.setAttribute("aria-current", "page");
+            else el.removeAttribute("aria-current");
+        }
+    });
+}
+
 function loadHome()
 {
     stopHeroAudio();
+    setActiveNav("home");
     templateBuilder.build('home',{},'main')
 
     productService.search();
@@ -66,6 +83,7 @@ function loadHome()
 function editProfile()
 {
     stopHeroAudio();
+    setActiveNav("profile");
     profileService.loadProfile();
 }
 
@@ -137,12 +155,14 @@ function saveProfile()
 function showCart()
 {
     stopHeroAudio();
+    setActiveNav("cart");
     cartService.loadCartPage();
 }
 
 function showOrders(highlightOrderId = null)
 {
     stopHeroAudio();
+    setActiveNav("orders");
     ordersService.loadOrders(highlightOrderId);
 }
 

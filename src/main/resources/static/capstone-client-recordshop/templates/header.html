@@ -2,15 +2,15 @@
 {{#loggedin}}
 <div id="links">
     <img src="./images/logo.svg" alt="recordshop logo">
-    <a href="#" onclick="loadHome()">Home</a>
-    <a href="#" onclick="editProfile()">Profile</a>
-    <a href="#" onclick="showOrders()">Orders</a>
-    <a href="#" onclick="showCart()">View Cart</a>
+    <a href="#" data-nav="home" onclick="loadHome()">Home</a>
+    <a href="#" data-nav="profile" onclick="editProfile()">Profile</a>
+    <a href="#" data-nav="orders" onclick="showOrders()">Orders</a>
+    <a href="#" data-nav="cart" onclick="showCart()">View Cart</a>
 </div>
 
 <div>
     Welcome&nbsp;<span style="font-weight: bold">{{username}}</span>&nbsp;|&nbsp;<a href="#" onclick="userService.logout();return false;">logout</a>
-    <div class="cart" onclick="showCart()">
+    <div class="cart" data-nav="cart" onclick="showCart()">
         <i class="fa-solid fa-cart-shopping"></i>
         <div id="cart-items">0</div>
     </div>
@@ -19,7 +19,7 @@
 {{#loggedout}}
 <div id="links">
     <img src="./images/logo.svg" alt="recordshop logo">
-    <a href="#" onclick="loadHome()">Home</a>
+    <a href="#" data-nav="home" onclick="loadHome()">Home</a>
 </div>
 
 <div>
