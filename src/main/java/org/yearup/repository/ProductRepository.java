@@ -6,10 +6,17 @@ import org.yearup.models.Product;
 
 import java.util.List;
 
-// Spring Data JPA repository for CRUD operations on the products table
+/**
+ * Spring Data JPA repository for CRUD operations on the {@code products} table.
+ */
 @Repository
 public interface ProductRepository extends JpaRepository<Product, Integer>
 {
-    // Derived query: returns all products belonging to the given category_id
+    /**
+     * Returns all products belonging to the given {@code category_id}.
+     *
+     * @param categoryId category identifier
+     * @return list of matching products
+     */
     List<Product> findByCategoryId(int categoryId);
 }

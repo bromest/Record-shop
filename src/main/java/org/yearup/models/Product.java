@@ -4,7 +4,9 @@ import jakarta.persistence.*;
 
 import java.math.BigDecimal;
 
-// JPA entity mapped to the "products" table (store catalog items)
+/**
+ * JPA entity mapped to the {@code products} table (store catalog items).
+ */
 @Entity
 @Table(name = "products")
 public class Product

@@ -5,7 +5,9 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
-// In-memory API response model combining a full Product with cart quantity and discount
+/**
+ * In-memory API response model combining a full {@link Product} with cart quantity and discount.
+ */
 public class ShoppingCartItem
 {
     private Product product = null;

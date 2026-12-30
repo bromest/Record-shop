@@ -6,16 +6,33 @@ import org.yearup.models.CartItem;
 
 import java.util.List;
 
-// Spring Data JPA repository for CRUD operations on the shopping_cart table
+/**
+ * Spring Data JPA repository for CRUD operations on the {@code shopping_cart} table.
+ */
 @Repository
 public interface ShoppingCartRepository extends JpaRepository<CartItem, Integer>
 {
-    // Load every cart row belonging to a user
+    /**
+     * Loads every cart row belonging to a user.
+     *
+     * @param userId ID of the user
+     * @return list of cart item rows
+     */
     List<CartItem> findByUserId(int userId);
 
-    // Look up a specific product row inside a user's cart
+    /**
+     * Looks up a specific product row inside a user's cart.
+     *
+     * @param userId ID of the user
+     * @param productId ID of the product
+     * @return the matching {@link CartItem}, or {@code null} if not present
+     */
     CartItem findByUserIdAndProductId(int userId, int productId);
 
-    // Delete all cart rows for a user (must be called inside a @Transactional method)
+    /**
+     * Deletes all cart rows for a user (must be called inside a {@code @Transactional} method).
+     *
+     * @param userId ID of the user
+     */
     void deleteByUserId(int userId);
 }

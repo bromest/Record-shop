@@ -2,7 +2,9 @@ package org.yearup.models;
 
 import jakarta.persistence.*;
 
-// JPA entity mapped to the "categories" table (product groupings such as Vinyl, Equipment)
+/**
+ * JPA entity mapped to the {@code categories} table (product groupings such as Vinyl Records, CDs, and Music Accessories).
+ */
 @Entity
 @Table(name = "categories")
 public class Category

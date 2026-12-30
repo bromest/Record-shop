@@ -4,7 +4,9 @@ import java.math.BigDecimal;
 import java.util.HashMap;
 import java.util.Map;
 
-// In-memory API response model mapping productId -> ShoppingCartItem
+/**
+ * In-memory API response model mapping {@code productId} to {@link ShoppingCartItem}.
+ */
 public class ShoppingCart
 {
     private Map<Integer, ShoppingCartItem> items = new HashMap<>();

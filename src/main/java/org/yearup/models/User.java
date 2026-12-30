@@ -8,7 +8,9 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 
-// JPA entity mapped to the "users" table (authentication account and roles)
+/**
+ * JPA entity mapped to the {@code users} table (authentication account and assigned roles).
+ */
 @Entity
 @Table(name = "users")
 public class User {

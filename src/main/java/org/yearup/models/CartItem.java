@@ -2,7 +2,9 @@ package org.yearup.models;
 
 import jakarta.persistence.*;
 
-// JPA entity mapped to the "shopping_cart" table (unique per user_id + product_id pair)
+/**
+ * JPA entity mapped to the {@code shopping_cart} table (unique per {@code user_id} and {@code product_id} pair).
+ */
 @Entity
 @Table(name = "shopping_cart")
 public class CartItem

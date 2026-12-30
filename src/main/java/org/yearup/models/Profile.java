@@ -2,7 +2,9 @@ package org.yearup.models;
 
 import jakarta.persistence.*;
 
-// JPA entity mapped to the "profiles" table (1-to-1 with users; shares user_id as primary key)
+/**
+ * JPA entity mapped to the {@code profiles} table (one-to-one with {@code users}; shares {@code user_id} as primary key).
+ */
 @Entity
 @Table(name = "profiles")
 public class Profile
