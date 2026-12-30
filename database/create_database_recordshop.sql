@@ -189,6 +189,10 @@ VALUES  ('Mulatu Astatke - Mulatu of Ethiopia Vinyl', 34.99, 1, '1972 New York E
         ('Mulatu Astatke - Ethio Jazz Vol. 1 Vinyl', 32.99, 1, 'Landmark Ethio-jazz pressing blending traditional Ethiopian scales with jazz, funk, and soul on vinyl.', 'yekatit-ethio-jazz-vinyl.jpg', 20, 1, 'Jazz'),
         ('Mulatu Astatke - Éthiopiques Vol. 4 CD', 16.99, 2, 'Essential 1969-1974 Ethio-jazz and instrumental collection featuring Mulatu Astatke.', 'ethiopiques-vol-4-cd.jpg', 30, 1, 'Jazz');
 
+-- Tewodros Tadesse (Ethiopian classic)
+INSERT INTO products (name, price, category_id, description, image_url, stock, featured, subcategory)
+VALUES  ('Tewodros Tadesse - Zimita CD', 15.99, 2, 'Classic 1997 10-track Ethiopian pop CD album by Tewodros Tadesse (AIT Records), featuring "Zimita", "Be-Ayne Metash Woy", "Kerehugne Tekije", and "Ketemaw".', 'tewodros-tadesse-zimita-cd.jpg', 25, 1, 'Pop');
+
 -- add shopping cart items
 INSERT INTO shopping_cart (user_id, product_id, quantity)
 VALUES  (3, 8, 1),
