@@ -4,9 +4,25 @@
         <h1 class="hero-title">Mulatu Astatke &mdash; &Eacute;thiopiques Vol. 4 (CD)</h1>
         <p class="hero-desc">Essential 1969&ndash;1974 Ethio-jazz &amp; instrumental collection featuring Mulatu Astatke&rsquo;s iconic vibraphone recordings.</p>
         <div class="hero-actions">
-            <button id="spin-toggle" type="button" class="btn hero-spin-btn" onclick="toggleHeroSpin()">Spin disc</button>
+            <button id="spin-toggle" type="button" class="btn hero-spin-btn" onclick="toggleHeroSpin()">Spin disc &amp; play</button>
             <button type="button" class="btn hero-add-btn" onclick="addStaffPickToCart(this)">Add to cart &mdash; $16.99</button>
         </div>
+        <div class="audio-bar">
+            <div class="audio-meta">
+                <span id="hero-track-name" class="audio-track-name">Tezeta (Nostalgia)</span>
+                <span id="hero-time-display">0:00 / 0:30</span>
+            </div>
+            <div class="progress-track" role="slider" aria-label="Preview progress" tabindex="0" onclick="seekHeroAudio(event)">
+                <div id="hero-progress-fill" class="progress-fill"></div>
+            </div>
+            <div class="track-pills" role="group" aria-label="Staff pick preview tracks">
+                <button type="button" class="track-pill active" onclick="selectHeroTrack(0, this)">Tezeta (Nostalgia)</button>
+                <button type="button" class="track-pill" onclick="selectHeroTrack(1, this)">Y&egrave;k&egrave;rmo S&egrave;w</button>
+                <button type="button" class="track-pill" onclick="selectHeroTrack(2, this)">Y&egrave;gell&eacute; Tezeta</button>
+            </div>
+            <div id="hero-audio-status" class="audio-status"></div>
+        </div>
+        <audio id="hero-audio" preload="none" src="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/08/c3/cc/08c3ccbb-9a1f-aeca-3b74-86d1aa277b3b/mzaf_2503619412570844245.plus.aac.p.m4a"></audio>
     </div>
     <div class="hero-vinyl-wrap">
         <div class="hero-stage">

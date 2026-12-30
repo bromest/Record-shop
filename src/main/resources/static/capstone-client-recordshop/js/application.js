@@ -56,6 +56,7 @@ function showImageDetailForm(product, imageUrl)
 
 function loadHome()
 {
+    stopHeroAudio();
     templateBuilder.build('home',{},'main')
 
     productService.search();
@@ -64,6 +65,7 @@ function loadHome()
 
 function editProfile()
 {
+    stopHeroAudio();
     profileService.loadProfile();
 }
 
@@ -134,11 +136,13 @@ function saveProfile()
 
 function showCart()
 {
+    stopHeroAudio();
     cartService.loadCartPage();
 }
 
 function showOrders(highlightOrderId = null)
 {
+    stopHeroAudio();
     ordersService.loadOrders(highlightOrderId);
 }
 
@@ -310,14 +314,140 @@ function closeError(control)
     },3000);
 }
 
+const HERO_PREVIEW_TRACKS = [
+    {
+        name: "Tezeta (Nostalgia)",
+        url: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/08/c3/cc/08c3ccbb-9a1f-aeca-3b74-86d1aa277b3b/mzaf_2503619412570844245.plus.aac.p.m4a"
+    },
+    {
+        name: "Y\u00e8k\u00e8rmo S\u00e8w",
+        url: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ae/ce/24/aece24f3-2e97-d4e6-ee51-6bd07ff1adea/mzaf_8002313000311168086.plus.aac.p.m4a"
+    },
+    {
+        name: "Y\u00e8gell\u00e9 Tezeta",
+        url: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e5/6d/1d/e56d1d7c-7fd4-ef89-1e42-e6413ad217bd/mzaf_17964396284912018215.plus.aac.p.m4a"
+    }
+];
+
+function formatPreviewTime(seconds)
+{
+    const s = Math.max(0, Math.floor(seconds || 0));
+    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+}
+
+function wireHeroAudio(audio)
+{
+    if (!audio || audio.dataset.wired === "1") return;
+    audio.dataset.wired = "1";
+
+    audio.addEventListener("timeupdate", () => {
+        const fill = document.getElementById("hero-progress-fill");
+        const timeDisplay = document.getElementById("hero-time-display");
+        const dur = audio.duration || 30;
+        if (fill) fill.style.width = `${(audio.currentTime / dur) * 100}%`;
+        if (timeDisplay) timeDisplay.innerText = `${formatPreviewTime(audio.currentTime)} / ${formatPreviewTime(dur)}`;
+    });
+
+    audio.addEventListener("ended", () => {
+        const disc = document.getElementById("hero-disc");
+        const btn = document.getElementById("spin-toggle");
+        const fill = document.getElementById("hero-progress-fill");
+        const timeDisplay = document.getElementById("hero-time-display");
+        if (disc) disc.classList.remove("spinning");
+        if (btn) btn.innerText = "Spin disc & play";
+        if (fill) fill.style.width = "0%";
+        if (timeDisplay) timeDisplay.innerText = "0:00 / 0:30";
+    });
+}
+
+function stopHeroAudio()
+{
+    const audio = document.getElementById("hero-audio");
+    if (!audio) return;
+    audio.pause();
+    audio.currentTime = 0;
+}
+
 function toggleHeroSpin()
 {
     const disc = document.getElementById("hero-disc");
     const btn = document.getElementById("spin-toggle");
+    const audio = document.getElementById("hero-audio");
+    const statusEl = document.getElementById("hero-audio-status");
     if (!disc || !btn) return;
 
-    const isSpinning = disc.classList.toggle("spinning");
-    btn.innerText = isSpinning ? "Pause disc" : "Spin disc";
+    if (!audio)
+    {
+        const isSpinning = disc.classList.toggle("spinning");
+        btn.innerText = isSpinning ? "Pause disc" : "Spin disc";
+        return;
+    }
+
+    wireHeroAudio(audio);
+
+    if (audio.paused)
+    {
+        if (statusEl) statusEl.innerText = "Loading preview\u2026";
+        audio.play()
+            .then(() => {
+                disc.classList.add("spinning");
+                btn.innerText = "Pause disc";
+                if (statusEl) statusEl.innerText = "";
+            })
+            .catch(() => {
+                disc.classList.add("spinning");
+                btn.innerText = "Pause disc";
+                if (statusEl) statusEl.innerText = "Audio blocked or offline \u2014 spinning silently.";
+            });
+    }
+    else
+    {
+        audio.pause();
+        disc.classList.remove("spinning");
+        btn.innerText = "Spin disc & play";
+        if (statusEl) statusEl.innerText = "";
+    }
+}
+
+function selectHeroTrack(index, pillBtn)
+{
+    const track = HERO_PREVIEW_TRACKS[index];
+    const audio = document.getElementById("hero-audio");
+    const disc = document.getElementById("hero-disc");
+    const btn = document.getElementById("spin-toggle");
+    const trackName = document.getElementById("hero-track-name");
+    const fill = document.getElementById("hero-progress-fill");
+    const timeDisplay = document.getElementById("hero-time-display");
+    const statusEl = document.getElementById("hero-audio-status");
+    if (!track || !audio) return;
+
+    wireHeroAudio(audio);
+
+    document.querySelectorAll(".track-pill").forEach(p => p.classList.remove("active"));
+    if (pillBtn) pillBtn.classList.add("active");
+    if (trackName) trackName.innerText = track.name;
+    if (fill) fill.style.width = "0%";
+    if (timeDisplay) timeDisplay.innerText = "0:00 / 0:30";
+
+    audio.src = track.url;
+    audio.play()
+        .then(() => {
+            if (disc) disc.classList.add("spinning");
+            if (btn) btn.innerText = "Pause disc";
+            if (statusEl) statusEl.innerText = "";
+        })
+        .catch(() => {
+            if (statusEl) statusEl.innerText = "Click 'Spin disc & play' to start preview.";
+        });
+}
+
+function seekHeroAudio(event)
+{
+    const audio = document.getElementById("hero-audio");
+    if (!audio || !audio.duration) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const pct = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+    audio.currentTime = pct * audio.duration;
 }
 
 function addStaffPickToCart(btn)
