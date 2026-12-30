@@ -1,18 +1,17 @@
 <section id="hero-strip" class="hero-strip">
     <div class="hero-copy">
         <p class="hero-eyebrow">Staff pick</p>
-        <h1 class="hero-title">Miles Davis &mdash; Kind of Blue (180g LP)</h1>
-        <p class="hero-desc">Essential modal jazz pressing with original liner notes. Hover any record below to pull the vinyl from its sleeve.</p>
+        <h1 class="hero-title">Mulatu Astatke &mdash; &Eacute;thiopiques Vol. 4 (CD)</h1>
+        <p class="hero-desc">Essential 1969&ndash;1974 Ethio-jazz &amp; instrumental collection featuring Mulatu Astatke&rsquo;s iconic vibraphone recordings.</p>
         <div class="hero-actions">
-            <button id="spin-toggle" type="button" class="btn hero-spin-btn" onclick="toggleHeroSpin()">Spin record</button>
-            <button type="button" class="btn hero-add-btn" onclick="cartService.addToCart(4, this)">Add to cart &mdash; $39.99</button>
+            <button id="spin-toggle" type="button" class="btn hero-spin-btn" onclick="toggleHeroSpin()">Spin disc</button>
+            <button type="button" class="btn hero-add-btn" onclick="addStaffPickToCart(this)">Add to cart &mdash; $16.99</button>
         </div>
     </div>
     <div class="hero-vinyl-wrap">
-        <div id="hero-disc" class="hero-disc" aria-hidden="true">
-            <div class="hero-disc-label">
-                <div class="hero-disc-hole"></div>
-            </div>
+        <div class="hero-stage">
+            <div id="hero-disc" class="hero-disc hero-disc-cd" aria-hidden="true"></div>
+            <img class="hero-cover" src="./images/products/ethiopiques-vol-4-cd.jpg" alt="Mulatu Astatke - Éthiopiques Vol. 4 CD cover">
         </div>
     </div>
 </section>

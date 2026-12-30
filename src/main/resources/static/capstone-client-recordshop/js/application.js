@@ -200,7 +200,26 @@ function toggleHeroSpin()
     if (!disc || !btn) return;
 
     const isSpinning = disc.classList.toggle("spinning");
-    btn.innerText = isSpinning ? "Pause record" : "Spin record";
+    btn.innerText = isSpinning ? "Pause disc" : "Spin disc";
+}
+
+function addStaffPickToCart(btn)
+{
+    // Resolve the actual database productId for Éthiopiques Vol. 4 CD dynamically
+    axios.get(`${config.baseUrl}/products?cat=2&subCategory=Jazz`)
+        .then(response => {
+            const items = response.data || [];
+            const pick = items.find(p => p.name && p.name.toLowerCase().includes("thiopiques"));
+            if (!pick)
+            {
+                templateBuilder.append("error", { error: "Staff pick not found in database yet." }, "errors");
+                return;
+            }
+            cartService.addToCart(pick.productId, btn);
+        })
+        .catch(() => {
+            templateBuilder.append("error", { error: "Could not add staff pick." }, "errors");
+        });
 }
 
 function resetFilters()
