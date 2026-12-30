@@ -3,6 +3,8 @@ let productService;
 class ProductService {
 
     photos = [];
+    searchQuery = "";
+    sortOrder = "featured";
 
 
     filter = {
@@ -94,27 +96,83 @@ class ProductService {
         axios.get(url)
              .then(response => {
                  let data = {};
-                 data.products = response.data;
+                 let list = response.data || [];
 
-                 // Pin Mulatu Astatke releases followed by Tewodros Tadesse - Zimita CD
-                 const priority = (name = "") => {
-                     const n = name.toLowerCase();
-                     if (n.includes("mulatu of ethiopia")) return 0;
-                     if (n.includes("ethio jazz vol. 1")) return 1;
-                     if (n.includes("thiopiques")) return 2;
-                     if (n.includes("zimita")) return 3;
-                     return 4;
-                 };
-                 data.products.sort((a, b) => priority(a.name) - priority(b.name));
+                 // Live client-side search by title, description, or genre/subcategory
+                 const q = this.searchQuery.trim().toLowerCase();
+                 if (q)
+                 {
+                     list = list.filter(p =>
+                         (p.name && p.name.toLowerCase().includes(q)) ||
+                         (p.description && p.description.toLowerCase().includes(q)) ||
+                         (p.subCategory && p.subCategory.toLowerCase().includes(q))
+                     );
+                 }
 
-                 data.products.forEach(product => {
-                     console.log(product)
+                 // Sort: Staff order pins Mulatu Astatke 1-3 and Tewodros Tadesse 4
+                 if (this.sortOrder === "price-asc")
+                 {
+                     list.sort((a, b) => Number(a.price) - Number(b.price));
+                 }
+                 else if (this.sortOrder === "price-desc")
+                 {
+                     list.sort((a, b) => Number(b.price) - Number(a.price));
+                 }
+                 else
+                 {
+                     const priority = (name = "") => {
+                         const n = name.toLowerCase();
+                         if (n.includes("mulatu of ethiopia")) return 0;
+                         if (n.includes("ethio jazz vol. 1")) return 1;
+                         if (n.includes("thiopiques")) return 2;
+                         if (n.includes("zimita")) return 3;
+                         return 4;
+                     };
+                     list.sort((a, b) => priority(a.name) - priority(b.name));
+                 }
 
+                 list.forEach(product => {
                      if(!this.hasPhoto(product.imageUrl))
                      {
                          product.imageUrl = "no-image.jpg";
                      }
-                 })
+
+                     const qty = Number(product.stock || 0);
+                     product.outOfStock = qty <= 0;
+                     if (qty <= 0)
+                     {
+                         product.stockLabel = "Out of stock";
+                         product.stockClass = "is-out";
+                     }
+                     else if (qty <= 5)
+                     {
+                         product.stockLabel = `Only ${qty} left`;
+                         product.stockClass = "is-low";
+                     }
+                     else
+                     {
+                         product.stockLabel = `${qty} in stock`;
+                         product.stockClass = "";
+                     }
+                 });
+
+                 data.products = list;
+
+                 const countEl = document.getElementById("catalog-count");
+                 if (countEl)
+                 {
+                     countEl.innerText = `${list.length} ${list.length === 1 ? "item" : "items"}`;
+                 }
+
+                 if (list.length === 0)
+                 {
+                     const content = document.getElementById("content");
+                     if (content)
+                     {
+                         content.innerHTML = `<div class="empty-catalog"><p>No records or gear match your filters.</p><button type="button" class="btn btn-outline-secondary" onclick="resetFilters()">Clear filters</button></div>`;
+                     }
+                     return;
+                 }
 
                  templateBuilder.build('product', data, 'content', this.enableButtons);
 

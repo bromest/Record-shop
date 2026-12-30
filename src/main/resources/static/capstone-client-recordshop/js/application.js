@@ -150,9 +150,38 @@ function clearCart()
 
 function setCategory(control)
 {
-    productService.addCategoryFilter(control.value);
+    const cat = control.value;
+    productService.addCategoryFilter(cat);
+    syncCategoryTabs(cat);
     productService.search();
+}
 
+function selectCategoryTab(catId)
+{
+    const select = document.getElementById("category-select");
+    if (select) select.value = String(catId);
+    productService.addCategoryFilter(catId);
+    syncCategoryTabs(catId);
+    productService.search();
+}
+
+function syncCategoryTabs(catId)
+{
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", String(btn.dataset.cat) === String(catId));
+    });
+}
+
+function setSearchQuery(control)
+{
+    productService.searchQuery = control.value || "";
+    productService.search();
+}
+
+function setSortOrder(control)
+{
+    productService.sortOrder = control.value || "featured";
+    productService.search();
 }
 
 function setSubcategory(control)
@@ -238,6 +267,14 @@ function resetFilters()
     if (minDisplay) minDisplay.innerText = "0";
     if (maxDisplay) maxDisplay.innerText = "2000";
 
+    const searchInput = document.getElementById("catalog-search");
+    const sortSelect = document.getElementById("catalog-sort");
+    if (searchInput) searchInput.value = "";
+    if (sortSelect) sortSelect.value = "featured";
+
+    productService.searchQuery = "";
+    productService.sortOrder = "featured";
+    syncCategoryTabs(0);
     productService.clearCategoryFilter();
     productService.clearSubcategoryFilter();
     productService.clearMinPriceFilter();
