@@ -29,6 +29,10 @@ class OrdersService
                 ? itemNames[0]
                 : `${itemNames[0]} (+${itemNames.length - 1} more)`;
 
+        const confirmLabel = itemLabel ? ` (${itemLabel})` : "";
+        if (!confirm(`Cancel this order${confirmLabel} and issue a refund?`))
+            return;
+
         axios.delete(url)
             .then(() => {
                 this.loadOrders();
