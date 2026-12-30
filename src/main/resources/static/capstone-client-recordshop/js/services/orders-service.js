@@ -118,7 +118,7 @@ class OrdersService
             titleGroup.classList.add("d-flex", "flex-wrap", "align-items-baseline", "gap-2");
             const title = document.createElement("h4");
             title.classList.add("m-0");
-            title.innerText = `Order #${order.orderId}`;
+            title.innerText = "Order placed";
             titleGroup.appendChild(title);
 
             const dateText = document.createElement("span");
