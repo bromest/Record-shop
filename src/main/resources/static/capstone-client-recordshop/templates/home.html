@@ -57,4 +57,25 @@
 
     <button type="button" class="btn btn-outline-secondary w-100" onclick="resetFilters()">Clear filters</button>
 </div>
-<div id="content" class="content"></div>
+<div class="catalog-area">
+    <div class="catalog-toolbar">
+        <div class="catalog-toolbar-top">
+            <input id="catalog-search" type="search" class="form-control" placeholder="Search artist, album, or gear..." oninput="setSearchQuery(this)">
+            <select id="catalog-sort" class="form-select catalog-sort" onchange="setSortOrder(this)">
+                <option value="featured">Sort: Staff order</option>
+                <option value="price-asc">Price: Low to high</option>
+                <option value="price-desc">Price: High to low</option>
+            </select>
+        </div>
+        <div class="catalog-tabs-row">
+            <div class="catalog-tabs" role="tablist" aria-label="Product categories">
+                <button type="button" class="tab-btn active" data-cat="0" onclick="selectCategoryTab(0)">All items</button>
+                <button type="button" class="tab-btn" data-cat="1" onclick="selectCategoryTab(1)">Vinyl Records</button>
+                <button type="button" class="tab-btn" data-cat="2" onclick="selectCategoryTab(2)">CDs</button>
+                <button type="button" class="tab-btn" data-cat="3" onclick="selectCategoryTab(3)">Music Accessories</button>
+            </div>
+            <span id="catalog-count" class="catalog-count"></span>
+        </div>
+    </div>
+    <div id="content" class="content"></div>
+</div>
