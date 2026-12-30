@@ -203,18 +203,21 @@ class ProductService {
     enableButtons()
     {
         const buttons = [...document.querySelectorAll(".add-button")];
+        const heroBtn = document.getElementById("hero-add-btn");
 
         if(userService.isLoggedIn())
         {
             buttons.forEach(button => {
                 button.classList.remove("invisible")
             });
+            if (heroBtn) heroBtn.innerText = "Add to cart \u2014 $16.99";
         }
         else
         {
             buttons.forEach(button => {
                 button.classList.add("invisible")
             });
+            if (heroBtn) heroBtn.innerText = "Sign in to add \u2014 $16.99";
         }
     }
 

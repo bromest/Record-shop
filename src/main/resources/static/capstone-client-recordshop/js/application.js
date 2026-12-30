@@ -452,6 +452,13 @@ function seekHeroAudio(event)
 
 function addStaffPickToCart(btn)
 {
+    if (!userService.isLoggedIn())
+    {
+        showLoginForm();
+        templateBuilder.append("error", { error: "Please sign in to add items to your cart." }, "errors");
+        return;
+    }
+
     // Resolve the actual database productId for Éthiopiques Vol. 4 CD dynamically
     axios.get(`${config.baseUrl}/products?cat=2&subCategory=Jazz`)
         .then(response => {

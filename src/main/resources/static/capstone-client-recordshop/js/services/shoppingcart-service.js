@@ -9,6 +9,13 @@ class ShoppingCartService {
 
     addToCart(productId, btn)
     {
+        if (!userService.isLoggedIn())
+        {
+            showLoginForm();
+            templateBuilder.append("error", { error: "Please sign in to add items to your cart." }, "errors");
+            return;
+        }
+
         const url = `${config.baseUrl}/cart/products/${productId}`;
         // const headers = userService.getHeaders();
 
