@@ -11,6 +11,9 @@ import java.math.BigDecimal;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
+/**
+ * JPA slice tests for {@link ProductRepository} backed by H2 test data.
+ */
 @DataJpaTest
 @Sql(scripts = "classpath:test-insert-data.sql", executionPhase = Sql.ExecutionPhase.BEFORE_TEST_METHOD)
 class ProductRepositoryTest
@@ -18,6 +21,9 @@ class ProductRepositoryTest
     @Autowired
     private ProductRepository productRepository;
 
+    /**
+     * Verifies that {@code findById(1)} returns the seeded product with the expected price.
+     */
     @Test
     public void getById_shouldReturn_theCorrectProduct()
     {

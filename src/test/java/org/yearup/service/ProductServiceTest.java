@@ -16,6 +16,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 
+/**
+ * Unit tests for {@link ProductService} verifying search filtering and full product updates.
+ */
 @ExtendWith(MockitoExtension.class)
 class ProductServiceTest
 {
@@ -25,6 +28,9 @@ class ProductServiceTest
     @InjectMocks
     private ProductService productService;
 
+    /**
+     * Verifies that searching with no filters returns both featured and non-featured products.
+     */
     @Test
     void search_withNoFilters_returnsFeaturedAndNonFeaturedProducts()
     {
@@ -40,6 +46,9 @@ class ProductServiceTest
         assertEquals(2, results.size());
     }
 
+    /**
+     * Verifies that combined category, price range, and case-insensitive subcategory filters match correctly.
+     */
     @Test
     void search_withFilters_returnsOnlyMatchingProducts()
     {
@@ -57,6 +66,9 @@ class ProductServiceTest
         assertEquals(1, results.get(0).getProductId());
     }
 
+    /**
+     * Verifies that updating a product persists every field, including {@code stock}.
+     */
     @Test
     void update_persistsAllFieldsIncludingStock()
     {
