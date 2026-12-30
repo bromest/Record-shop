@@ -1,7 +1,9 @@
 package org.yearup.service;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 import org.yearup.models.CartItem;
 import org.yearup.models.Product;
 import org.yearup.models.ShoppingCart;
@@ -59,6 +61,7 @@ public class ShoppingCartService
 
     /**
      * Adds a product with quantity {@code 1}, or increments the quantity if already in the cart.
+     * Rejects requests that would exceed available product stock.
      *
      * @param userId ID of the user
      * @param productId ID of the product to add
@@ -66,7 +69,22 @@ public class ShoppingCartService
      */
     public ShoppingCart addProduct(int userId, int productId)
     {
+        Product product = productService.getById(productId);
+        if (product == null)
+        {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Product not found.");
+        }
+
         CartItem existing = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
+        int newQuantity = existing == null ? 1 : existing.getQuantity() + 1;
+
+        if (newQuantity > product.getStock())
+        {
+            String msg = product.getStock() <= 0
+                    ? product.getName() + " is out of stock."
+                    : "Only " + product.getStock() + " in stock for " + product.getName() + ".";
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, msg);
+        }
 
         if (existing == null)
         {
@@ -78,7 +96,7 @@ public class ShoppingCartService
         }
         else
         {
-            existing.setQuantity(existing.getQuantity() + 1);
+            existing.setQuantity(newQuantity);
             shoppingCartRepository.save(existing);
         }
 
@@ -87,6 +105,7 @@ public class ShoppingCartService
 
     /**
      * Updates the quantity of an existing cart item; deletes the row when quantity is {@code <= 0}.
+     * Rejects quantities that exceed available product stock.
      *
      * @param userId ID of the user
      * @param productId ID of the product to update
@@ -106,6 +125,15 @@ public class ShoppingCartService
         }
         else
         {
+            Product product = productService.getById(productId);
+            if (product != null && quantity > product.getStock())
+            {
+                String msg = product.getStock() <= 0
+                        ? product.getName() + " is out of stock."
+                        : "Only " + product.getStock() + " in stock for " + product.getName() + ".";
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, msg);
+            }
+
             existing.setQuantity(quantity);
             shoppingCartRepository.save(existing);
         }
