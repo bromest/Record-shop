@@ -96,12 +96,14 @@ class ProductService {
                  let data = {};
                  data.products = response.data;
 
-                 // Pin Mulatu Astatke vinyl releases 1st and 2nd in the catalog
+                 // Pin Mulatu Astatke releases followed by Tewodros Tadesse - Zimita CD
                  const priority = (name = "") => {
                      const n = name.toLowerCase();
                      if (n.includes("mulatu of ethiopia")) return 0;
                      if (n.includes("ethio jazz vol. 1")) return 1;
-                     return 2;
+                     if (n.includes("thiopiques")) return 2;
+                     if (n.includes("zimita")) return 3;
+                     return 4;
                  };
                  data.products.sort((a, b) => priority(a.name) - priority(b.name));
 
