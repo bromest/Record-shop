@@ -96,6 +96,15 @@ class ProductService {
                  let data = {};
                  data.products = response.data;
 
+                 // Pin Mulatu Astatke vinyl releases 1st and 2nd in the catalog
+                 const priority = (name = "") => {
+                     const n = name.toLowerCase();
+                     if (n.includes("mulatu of ethiopia")) return 0;
+                     if (n.includes("ethio jazz vol. 1")) return 1;
+                     return 2;
+                 };
+                 data.products.sort((a, b) => priority(a.name) - priority(b.name));
+
                  data.products.forEach(product => {
                      console.log(product)
 
