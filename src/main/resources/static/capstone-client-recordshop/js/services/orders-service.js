@@ -81,8 +81,22 @@ class OrdersService
         if (orders.length === 0)
         {
             const empty = document.createElement("div");
-            empty.classList.add("cart-item");
-            empty.innerText = "No orders yet. Add items to your cart and check out to see them here.";
+            empty.classList.add("empty-state-card");
+            empty.innerHTML = `
+                <svg class="empty-state-icon" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="14" y="22" width="54" height="54" rx="2" fill="#1E4E79"/>
+                    <rect x="22" y="16" width="46" height="6" rx="1" fill="#E5A93C"/>
+                    <circle cx="68" cy="49" r="20" fill="#181816"/>
+                    <circle cx="68" cy="49" r="14" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"/>
+                    <circle cx="68" cy="49" r="7" fill="#E5A93C"/>
+                    <circle cx="68" cy="49" r="2.2" fill="#F6F4EE"/>
+                </svg>
+                <h3>No orders spun yet</h3>
+                <p>Once you check out, your album receipts, shipping address, and order history will live right here.</p>
+                <div class="empty-state-actions">
+                    <button type="button" class="btn btn-primary" onclick="loadHome()">Start shopping</button>
+                </div>
+            `;
             contentDiv.appendChild(empty);
             main.appendChild(contentDiv);
             return;

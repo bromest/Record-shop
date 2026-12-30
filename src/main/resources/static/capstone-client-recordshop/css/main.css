@@ -976,6 +976,83 @@ main > .content-form > .cart-total h3
     color: var(--paper);
 }
 
+.empty-state-card
+{
+    background-color: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 40px 28px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+}
+
+.empty-state-icon
+{
+    width: 92px;
+    height: 92px;
+    margin-bottom: 4px;
+}
+
+.empty-state-card h3
+{
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--ink);
+}
+
+.empty-state-card p
+{
+    margin: 0;
+    max-width: 38ch;
+    font-size: 0.9rem;
+    color: var(--slate);
+    line-height: 1.5;
+}
+
+.empty-state-actions
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+    justify-content: center;
+}
+
+.empty-state-actions .btn-primary
+{
+    background-color: var(--cobalt);
+    border-color: var(--cobalt);
+    border-radius: 2px;
+    font-weight: 600;
+}
+
+.empty-state-actions .btn-primary:hover
+{
+    background-color: var(--cobalt-dark);
+    border-color: var(--cobalt-dark);
+}
+
+.empty-state-actions .btn-ghost
+{
+    background-color: var(--paper);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    border-radius: 2px;
+    font-weight: 600;
+}
+
+.empty-state-actions .btn-ghost:hover
+{
+    border-color: var(--ink);
+}
+
 main > .content-form .cart-item
 {
     background-color: var(--surface);

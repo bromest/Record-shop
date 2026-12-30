@@ -111,15 +111,41 @@ class ShoppingCartService {
         h1.innerText = "Cart";
         cartHeader.appendChild(h1);
 
-        const button = document.createElement("button");
-        button.classList.add("btn")
-        button.classList.add("btn-danger")
-        button.innerText = "Clear";
-        button.addEventListener("click", () => this.clearCart());
-        cartHeader.appendChild(button)
+        if (this.cart.items.length > 0)
+        {
+            const button = document.createElement("button");
+            button.classList.add("btn")
+            button.classList.add("btn-danger")
+            button.innerText = "Clear";
+            button.addEventListener("click", () => this.clearCart());
+            cartHeader.appendChild(button)
+        }
 
         contentDiv.appendChild(cartHeader)
         main.appendChild(contentDiv);
+
+        if (this.cart.items.length === 0)
+        {
+            const emptyCard = document.createElement("div");
+            emptyCard.classList.add("empty-state-card");
+            emptyCard.innerHTML = `
+                <svg class="empty-state-icon" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="48" cy="48" r="42" fill="#181816"/>
+                    <circle cx="48" cy="48" r="34" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
+                    <circle cx="48" cy="48" r="26" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+                    <circle cx="48" cy="48" r="16" fill="#E5A93C"/>
+                    <circle cx="48" cy="48" r="4.5" fill="#F6F4EE"/>
+                </svg>
+                <h3>Your crate is empty</h3>
+                <p>Drop a vinyl LP, CD, or turntable accessory into your cart to get the needle moving.</p>
+                <div class="empty-state-actions">
+                    <button type="button" class="btn btn-primary" onclick="loadHome()">Browse records</button>
+                    <button type="button" class="btn btn-ghost" onclick="loadHome(); setTimeout(() => { const el = document.getElementById('hero-strip'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 150);">Hear Staff Pick</button>
+                </div>
+            `;
+            contentDiv.appendChild(emptyCard);
+            return;
+        }
 
         // let parent = document.getElementById("cart-item-list");
         this.cart.items.forEach(item => {
@@ -133,16 +159,13 @@ class ShoppingCartService {
         totalDiv.appendChild(totalH3);
         contentDiv.appendChild(totalDiv);
 
-        if (this.cart.items.length > 0)
-        {
-            const checkoutDiv = document.createElement("div");
-            const checkoutButton = document.createElement("button");
-            checkoutButton.classList.add("btn", "btn-success");
-            checkoutButton.innerText = "Checkout";
-            checkoutButton.addEventListener("click", () => this.checkout());
-            checkoutDiv.appendChild(checkoutButton);
-            contentDiv.appendChild(checkoutDiv);
-        }
+        const checkoutDiv = document.createElement("div");
+        const checkoutButton = document.createElement("button");
+        checkoutButton.classList.add("btn", "btn-success");
+        checkoutButton.innerText = "Checkout";
+        checkoutButton.addEventListener("click", () => this.checkout());
+        checkoutDiv.appendChild(checkoutButton);
+        contentDiv.appendChild(checkoutDiv);
     }
 
     buildItem(item, parent)
