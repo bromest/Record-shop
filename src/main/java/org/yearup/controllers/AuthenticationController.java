@@ -24,6 +24,9 @@ import org.yearup.models.User;
 import org.yearup.security.jwt.JWTFilter;
 import org.yearup.security.jwt.TokenProvider;
 
+/**
+ * REST controller handling user login ({@code POST /login}) and registration ({@code POST /register}).
+ */
 @RestController
 @CrossOrigin
 @PreAuthorize("permitAll()")

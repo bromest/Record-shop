@@ -2,6 +2,9 @@ package org.yearup.models.authentication;
 
 import java.util.Objects;
 
+/**
+ * Represents a Spring Security role/authority assigned to a user account.
+ */
 public class Authority {
 
    private String name;

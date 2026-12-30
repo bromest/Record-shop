@@ -22,6 +22,9 @@ import java.util.Collection;
 import java.util.Date;
 import java.util.stream.Collectors;
 
+/**
+ * Creates, parses, and validates signed JWT tokens used for stateless authentication.
+ */
 @Component
 public class TokenProvider implements InitializingBean
 {

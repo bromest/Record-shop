@@ -7,6 +7,9 @@ import jakarta.validation.constraints.NotEmpty;
     pass to the server for a login endpoint, and TokenDto represents the object that's returned from the server
     to the client from a login endpoint.
  */
+/**
+ * Data transfer object carrying new-account fields for {@code POST /register}.
+ */
 public class RegisterUserDto {
 
     @NotEmpty

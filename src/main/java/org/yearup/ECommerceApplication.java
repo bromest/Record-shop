@@ -3,6 +3,9 @@ package org.yearup;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+/**
+ * Main Spring Boot entry point for the Record Shop E-Commerce API.
+ */
 @SpringBootApplication
 public class ECommerceApplication
 {

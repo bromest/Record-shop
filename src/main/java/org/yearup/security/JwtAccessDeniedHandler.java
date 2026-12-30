@@ -8,6 +8,9 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
+/**
+ * Handles authorization failures by returning HTTP {@code 403 Forbidden}.
+ */
 @Component
 public class JwtAccessDeniedHandler implements AccessDeniedHandler {
 
