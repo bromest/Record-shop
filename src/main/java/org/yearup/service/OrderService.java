@@ -82,9 +82,22 @@ public class OrderService
 
         Order savedOrder = orderRepository.save(order);
 
-        // 4. Create one order_line_items row for each item in the cart
+        // 4. Validate and decrement stock, then create one order_line_items row per cart item
         for (ShoppingCartItem cartItem : cart.getItems().values())
         {
+            Product product = productService.getById(cartItem.getProductId());
+            if (product == null)
+                throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Product not found.");
+
+            if (product.getStock() < cartItem.getQuantity())
+                throw new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST,
+                        "Not enough stock for " + product.getName() + ". Only " + product.getStock() + " left."
+                );
+
+            product.setStock(product.getStock() - cartItem.getQuantity());
+            productService.update(product.getProductId(), product);
+
             OrderLineItem lineItem = new OrderLineItem();
             lineItem.setOrderId(savedOrder.getOrderId());
             lineItem.setProductId(cartItem.getProductId());
@@ -158,7 +171,8 @@ public class OrderService
     }
 
     /**
-     * Deletes a single order owned by the given user (removes line items first for FK safety).
+     * Deletes a single order owned by the given user, restores stock for every line item,
+     * and removes line items before deleting the order row.
      *
      * @param userId ID of the requesting user
      * @param orderId ID of the order to delete
@@ -171,6 +185,18 @@ public class OrderService
 
         if (order.getUserId() != userId)
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You can only delete your own orders.");
+
+        // Restore product stock before deleting the order's line items
+        List<OrderLineItem> lineItems = orderLineItemRepository.findByOrderId(orderId);
+        for (OrderLineItem li : lineItems)
+        {
+            Product product = productService.getById(li.getProductId());
+            if (product != null)
+            {
+                product.setStock(product.getStock() + li.getQuantity());
+                productService.update(product.getProductId(), product);
+            }
+        }
 
         orderLineItemRepository.deleteByOrderId(orderId);
         orderRepository.deleteById(orderId);

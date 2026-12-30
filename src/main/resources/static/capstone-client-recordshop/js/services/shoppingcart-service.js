@@ -232,8 +232,12 @@ class ShoppingCartService {
                 templateBuilder.append("message", data, "errors");
             })
             .catch(error => {
+                const msg = (error.response && error.response.data && error.response.data.message)
+                    ? error.response.data.message
+                    : "Checkout failed.";
+
                 const data = {
-                    error: "Checkout failed."
+                    error: msg
                 };
 
                 templateBuilder.append("error", data, "errors");
