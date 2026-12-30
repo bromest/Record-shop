@@ -238,6 +238,12 @@ class ShoppingCartService {
     checkout()
     {
         const url = `${config.baseUrl}/orders`;
+        const itemNames = this.cart.items.map(i => i.product && i.product.name).filter(Boolean);
+        const itemLabel = itemNames.length === 0
+            ? ""
+            : itemNames.length === 1
+                ? itemNames[0]
+                : `${itemNames[0]} (+${itemNames.length - 1} more)`;
 
         axios.post(url, {})
             .then(response => {
@@ -250,7 +256,9 @@ class ShoppingCartService {
                 showOrders(response.data.orderId);
 
                 const data = {
-                    message: `Order #${response.data.orderId} placed successfully!`
+                    message: itemLabel
+                        ? `Order placed: ${itemLabel}`
+                        : "Order placed successfully!"
                 };
 
                 templateBuilder.append("message", data, "errors");

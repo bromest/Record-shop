@@ -19,16 +19,24 @@ class OrdersService
             });
     }
 
-    deleteOrder(orderId)
+    deleteOrder(orderId, items = [])
     {
         const url = `${config.baseUrl}/orders/${orderId}`;
+        const itemNames = (items || []).map(i => i.productName).filter(Boolean);
+        const itemLabel = itemNames.length === 0
+            ? ""
+            : itemNames.length === 1
+                ? itemNames[0]
+                : `${itemNames[0]} (+${itemNames.length - 1} more)`;
 
         axios.delete(url)
             .then(() => {
                 this.loadOrders();
 
                 const data = {
-                    message: `Order #${orderId} deleted. A refund has been issued.`
+                    message: itemLabel
+                        ? `Order canceled: ${itemLabel}. Refund issued.`
+                        : "Order canceled. Refund issued."
                 };
 
                 templateBuilder.append("message", data, "errors");
@@ -106,7 +114,7 @@ class OrdersService
             deleteBtn.type = "button";
             deleteBtn.classList.add("btn", "btn-danger", "btn-sm");
             deleteBtn.innerText = "Delete order";
-            deleteBtn.addEventListener("click", () => this.deleteOrder(order.orderId));
+            deleteBtn.addEventListener("click", () => this.deleteOrder(order.orderId, order.items));
             topRow.appendChild(deleteBtn);
 
             card.appendChild(topRow);
