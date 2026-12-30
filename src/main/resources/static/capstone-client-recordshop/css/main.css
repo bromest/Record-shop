@@ -667,6 +667,8 @@ main > .content,
 
 .product > .add-button
 {
+    position: relative;
+    z-index: 3;
     display: flex;
     padding: 0 14px 14px;
 }

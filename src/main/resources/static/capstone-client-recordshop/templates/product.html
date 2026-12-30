@@ -15,7 +15,7 @@
         <span class="stock-badge {{stockClass}}">{{stockLabel}}</span>
     </div>
     <div class="add-button">
-        <button type="button" class="btn btn-success" {{#outOfStock}}disabled{{/outOfStock}} onclick="cartService.addToCart({{productId}}, this)">{{#outOfStock}}Out of stock{{/outOfStock}}{{^outOfStock}}Add to cart{{/outOfStock}}</button>
+        <button type="button" class="btn btn-success" onclick="cartService.addToCart({{productId}}, this)">Add to cart</button>
     </div>
 </article>
 {{/products}}
