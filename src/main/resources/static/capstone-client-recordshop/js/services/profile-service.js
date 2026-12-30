@@ -130,7 +130,7 @@ class ProfileService
              })
              .catch(error => {
                  const data = {
-                     error: "Delete profile failed."
+                     error: "Delete account failed."
                  };
 
                  templateBuilder.append("error", data, "errors");
