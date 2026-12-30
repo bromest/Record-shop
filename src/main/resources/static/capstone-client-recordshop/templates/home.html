@@ -19,14 +19,13 @@
 <div class="filter-box">
     <h3>Filter crate</h3>
 
-    <div class="form-floating mb-3">
-        <select name="" id="category-select" class="form-select"
-            onchange="setCategory(this)"
-        >
-            <option value="0">Show All</option>
-        </select>
-        <label for="category-select">Category</label>
+    <div class="price-presets" role="group" aria-label="Quick price ranges">
+        <button type="button" class="preset-btn" data-min="0" data-max="20" onclick="applyPricePreset(0, 20, this)">Under $20</button>
+        <button type="button" class="preset-btn" data-min="20" data-max="40" onclick="applyPricePreset(20, 40, this)">$20&ndash;$40</button>
+        <button type="button" class="preset-btn" data-min="40" data-max="100" onclick="applyPricePreset(40, 100, this)">$40&ndash;$100</button>
+        <button type="button" class="preset-btn" data-min="100" data-max="2000" onclick="applyPricePreset(100, 2000, this)">$100+</button>
     </div>
+
     <div>
         <label for="min-price" class="form-label">Minimum Price: $ <span id="min-price-display">0</span></label>
         <input type="range" class="form-range" id="min-price" min="0" max="2000" value="0" onchange="setMinPrice(this)">
@@ -52,10 +51,24 @@
             <option>Alternative</option>
             <option>Electronic</option>
         </select>
-        <label for="subcategory-select">Genre</label>
+        <label id="subcategory-label" for="subcategory-select">Genre</label>
     </div>
 
-    <button type="button" class="btn btn-outline-secondary w-100" onclick="resetFilters()">Clear filters</button>
+    <div class="crate-toggles">
+        <label class="crate-check" for="featured-only">
+            <input type="checkbox" id="featured-only" onchange="setFeaturedOnly(this)">
+            <span>Featured / Staff picks only</span>
+        </label>
+        <label class="crate-check" for="in-stock-only">
+            <input type="checkbox" id="in-stock-only" onchange="setInStockOnly(this)">
+            <span>In stock only</span>
+        </label>
+    </div>
+
+    <button type="button" class="btn btn-outline-secondary w-100 clear-filters-btn" onclick="resetFilters()">
+        <span>Clear filters</span>
+        <span id="active-filter-count" class="filter-count-badge hidden">0</span>
+    </button>
 </div>
 <div class="catalog-area">
     <div class="catalog-toolbar">

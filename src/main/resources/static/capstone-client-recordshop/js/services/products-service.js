@@ -5,6 +5,8 @@ class ProductService {
     photos = [];
     searchQuery = "";
     sortOrder = "featured";
+    featuredOnly = false;
+    inStockOnly = false;
 
 
     filter = {
@@ -107,6 +109,16 @@ class ProductService {
                          (p.description && p.description.toLowerCase().includes(q)) ||
                          (p.subCategory && p.subCategory.toLowerCase().includes(q))
                      );
+                 }
+
+                 if (this.featuredOnly)
+                 {
+                     list = list.filter(p => Boolean(p.featured));
+                 }
+
+                 if (this.inStockOnly)
+                 {
+                     list = list.filter(p => Number(p.stock || 0) > 0);
                  }
 
                  // Sort: Staff order pins Mulatu Astatke 1-3 and Tewodros Tadesse 4

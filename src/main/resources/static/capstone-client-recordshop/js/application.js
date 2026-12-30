@@ -158,11 +158,18 @@ function setCategory(control)
 
 function selectCategoryTab(catId)
 {
-    const select = document.getElementById("category-select");
-    if (select) select.value = String(catId);
     productService.addCategoryFilter(catId);
     syncCategoryTabs(catId);
+    updateSubcategoryLabel(catId);
+    updateActiveFilterCount();
     productService.search();
+}
+
+function updateSubcategoryLabel(catId)
+{
+    const label = document.getElementById("subcategory-label");
+    if (!label) return;
+    label.innerText = String(catId) === "3" ? "Finish / Color" : "Genre";
 }
 
 function syncCategoryTabs(catId)
@@ -175,6 +182,7 @@ function syncCategoryTabs(catId)
 function setSearchQuery(control)
 {
     productService.searchQuery = control.value || "";
+    updateActiveFilterCount();
     productService.search();
 }
 
@@ -187,8 +195,84 @@ function setSortOrder(control)
 function setSubcategory(control)
 {
     productService.addSubcategoryFilter(control.value);
+    updateActiveFilterCount();
     productService.search();
 
+}
+
+function applyPricePreset(minVal, maxVal, btn)
+{
+    const min = document.getElementById("min-price");
+    const max = document.getElementById("max-price");
+    const minDisplay = document.getElementById("min-price-display");
+    const maxDisplay = document.getElementById("max-price-display");
+
+    if (min) min.value = String(minVal);
+    if (max) max.value = String(maxVal);
+    if (minDisplay) minDisplay.innerText = String(minVal);
+    if (maxDisplay) maxDisplay.innerText = String(maxVal);
+
+    productService.addMinPriceFilter(minVal != 0 ? String(minVal) : "");
+    productService.addMaxPriceFilter(maxVal != 2000 ? String(maxVal) : "");
+
+    document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+
+    updateActiveFilterCount();
+    productService.search();
+}
+
+function syncPricePresetButtons()
+{
+    const min = document.getElementById("min-price");
+    const max = document.getElementById("max-price");
+    if (!min || !max) return;
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+        const matches = String(btn.dataset.min) === String(min.value)
+            && String(btn.dataset.max) === String(max.value);
+        btn.classList.toggle("active", matches);
+    });
+}
+
+function setFeaturedOnly(control)
+{
+    productService.featuredOnly = Boolean(control.checked);
+    updateActiveFilterCount();
+    productService.search();
+}
+
+function setInStockOnly(control)
+{
+    productService.inStockOnly = Boolean(control.checked);
+    updateActiveFilterCount();
+    productService.search();
+}
+
+function updateActiveFilterCount()
+{
+    const badge = document.getElementById("active-filter-count");
+    if (!badge) return;
+
+    let count = 0;
+    if (productService.filter.cat) count++;
+    if (productService.filter.minPrice) count++;
+    if (productService.filter.maxPrice) count++;
+    if (productService.filter.subCategory) count++;
+    if (productService.featuredOnly) count++;
+    if (productService.inStockOnly) count++;
+    if (productService.searchQuery && productService.searchQuery.trim() !== "") count++;
+
+    if (count > 0)
+    {
+        badge.innerText = String(count);
+        badge.classList.remove("hidden");
+    }
+    else
+    {
+        badge.innerText = "0";
+        badge.classList.add("hidden");
+    }
 }
 
 function setMinPrice(control)
@@ -199,6 +283,8 @@ function setMinPrice(control)
 
     const value = control.value != 0 ? control.value : "";
     productService.addMinPriceFilter(value)
+    syncPricePresetButtons();
+    updateActiveFilterCount();
     productService.search();
 
 }
@@ -211,6 +297,8 @@ function setMaxPrice(control)
 
     const value = control.value != 2000 ? control.value : "";
     productService.addMaxPriceFilter(value)
+    syncPricePresetButtons();
+    updateActiveFilterCount();
     productService.search();
 
 }
@@ -253,32 +341,40 @@ function addStaffPickToCart(btn)
 
 function resetFilters()
 {
-    const cat = document.getElementById("category-select");
     const sub = document.getElementById("subcategory-select");
     const min = document.getElementById("min-price");
     const max = document.getElementById("max-price");
     const minDisplay = document.getElementById("min-price-display");
     const maxDisplay = document.getElementById("max-price-display");
+    const featuredToggle = document.getElementById("featured-only");
+    const inStockToggle = document.getElementById("in-stock-only");
 
-    if (cat) cat.value = "0";
     if (sub) sub.value = "";
     if (min) min.value = "0";
     if (max) max.value = "2000";
     if (minDisplay) minDisplay.innerText = "0";
     if (maxDisplay) maxDisplay.innerText = "2000";
+    if (featuredToggle) featuredToggle.checked = false;
+    if (inStockToggle) inStockToggle.checked = false;
 
     const searchInput = document.getElementById("catalog-search");
     const sortSelect = document.getElementById("catalog-sort");
     if (searchInput) searchInput.value = "";
     if (sortSelect) sortSelect.value = "featured";
 
+    document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+
     productService.searchQuery = "";
     productService.sortOrder = "featured";
+    productService.featuredOnly = false;
+    productService.inStockOnly = false;
     syncCategoryTabs(0);
+    updateSubcategoryLabel(0);
     productService.clearCategoryFilter();
     productService.clearSubcategoryFilter();
     productService.clearMinPriceFilter();
     productService.clearMaxPriceFilter();
+    updateActiveFilterCount();
     productService.search();
 }
 

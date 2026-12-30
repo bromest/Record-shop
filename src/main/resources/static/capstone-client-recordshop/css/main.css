@@ -442,6 +442,96 @@ main > .filter-box .form-select,
     color: var(--ink);
 }
 
+.price-presets
+{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.preset-btn
+{
+    padding: 6px 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    background-color: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.preset-btn:hover
+{
+    border-color: var(--ink);
+}
+
+.preset-btn.active
+{
+    background-color: var(--cobalt);
+    border-color: var(--cobalt);
+    color: #FFFFFF;
+}
+
+.crate-toggles
+{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0 0 14px;
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.crate-check
+{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--ink);
+    cursor: pointer;
+    user-select: none;
+}
+
+.crate-check input[type="checkbox"]
+{
+    width: 15px;
+    height: 15px;
+    accent-color: var(--cobalt);
+    cursor: pointer;
+}
+
+.clear-filters-btn
+{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 2px;
+}
+
+.filter-count-badge
+{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    background-color: var(--cobalt);
+    color: #FFFFFF;
+    border-radius: 2px;
+}
+
 /* Product Catalog Grid */
 .catalog-area
 {
