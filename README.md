@@ -52,8 +52,8 @@ This creates the `recordshop` schema and seeds categories, vinyl records (includ
 `src/main/resources/application.properties` supports environment variables with local defaults:
 ```properties
 spring.datasource.url=jdbc:mysql://localhost:3306/${DB_NAME:recordshop}
-spring.datasource.username=${DB_USERNAME:root}
-spring.datasource.password=${DB_PASSWORD:yearup26}
+spring.datasource.username=${DB_USERNAME:username}
+spring.datasource.password=${DB_PASSWORD:password}
 ```
 
 ### 3. Run the application
