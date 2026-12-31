@@ -24,6 +24,12 @@ Full-stack e-commerce record store built with a **Spring Boot 4 / Java 17** REST
 
 ---
 
+## System Architecture
+
+![The Record Shop System Design and Architecture](docs/architecture.svg)
+
+---
+
 ## Tech Stack
 
 - **Backend:** Java 17, Spring Boot 4.0.2, Spring Data JPA, Hibernate, Spring Security, JWT (`jjwt`)

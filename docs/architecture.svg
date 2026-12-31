@@ -1,0 +1,148 @@
+﻿<svg viewBox="0 0 1120 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Record Shop System Design Architecture Diagram">
+      <defs>
+        <marker id="arrowGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#E5A93C"/>
+        </marker>
+        <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#63A4DA"/>
+        </marker>
+        <marker id="arrowLight" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#C9C3B8"/>
+        </marker>
+      </defs>
+
+      <!-- Subtle background vinyl grooves -->
+      <rect width="1120" height="560" fill="#1E1D1A"/>
+      <circle cx="1060" cy="70" r="110" fill="none" stroke="rgba(229,169,60,0.08)" stroke-width="1.5"/>
+      <circle cx="1060" cy="70" r="145" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1.5"/>
+      <circle cx="70" cy="510" r="95" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1.5"/>
+      <circle cx="70" cy="510" r="130" fill="none" stroke="rgba(229,169,60,0.06)" stroke-width="1.5"/>
+
+      <!-- Title -->
+      <text x="40" y="46" fill="#E5A93C" font-size="12" font-weight="700" letter-spacing="1.6" font-family="system-ui, sans-serif">SYSTEM DESIGN &amp; ARCHITECTURE</text>
+      <text x="40" y="76" fill="#F6F4EE" font-size="26" font-weight="800" font-family="system-ui, sans-serif">The Record Shop — Full-Stack Request Flow</text>
+      <line x1="40" y1="94" x2="1080" y2="94" stroke="rgba(246,244,238,0.16)" stroke-width="1"/>
+
+      <!-- COLUMN 1: CLIENTS -->
+      <rect x="40" y="128" width="185" height="270" rx="3" fill="#272520" stroke="rgba(246,244,238,0.16)"/>
+      <rect x="40" y="128" width="185" height="4" fill="#E5A93C"/>
+      <text x="58" y="156" fill="#E5A93C" font-size="11" font-weight="700" letter-spacing="1" font-family="system-ui, sans-serif">1. CLIENT LAYER</text>
+
+      <rect x="56" y="172" width="153" height="90" rx="2" fill="#181714" stroke="#E5A93C" stroke-opacity="0.55"/>
+      <text x="132" y="196" text-anchor="middle" fill="#F6F4EE" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Web Storefront</text>
+      <text x="132" y="216" text-anchor="middle" fill="#C9C3B8" font-size="11" font-family="system-ui, sans-serif">HTML5 · CSS3 · JS</text>
+      <text x="132" y="233" text-anchor="middle" fill="#C9C3B8" font-size="11" font-family="system-ui, sans-serif">Axios · Mustache.js</text>
+      <text x="132" y="250" text-anchor="middle" fill="#9AE6B4" font-size="10" font-family="system-ui, sans-serif">Vinyl Charcoal UI</text>
+
+      <rect x="56" y="276" width="153" height="58" rx="2" fill="#181714" stroke="rgba(246,244,238,0.2)"/>
+      <text x="132" y="301" text-anchor="middle" fill="#F6F4EE" font-size="13" font-weight="700" font-family="system-ui, sans-serif">API Clients</text>
+      <text x="132" y="320" text-anchor="middle" fill="#C9C3B8" font-size="11" font-family="system-ui, sans-serif">Swagger UI · Insomnia</text>
+
+      <!-- External Audio Box -->
+      <rect x="40" y="424" width="185" height="84" rx="3" fill="#272520" stroke="rgba(229,169,60,0.4)" stroke-dasharray="5 3"/>
+      <text x="132" y="449" text-anchor="middle" fill="#E5A93C" font-size="10" font-weight="700" letter-spacing="0.8" font-family="system-ui, sans-serif">EXTERNAL STREAM</text>
+      <text x="132" y="470" text-anchor="middle" fill="#F6F4EE" font-size="12" font-weight="700" font-family="system-ui, sans-serif">iTunes Preview API</text>
+      <text x="132" y="489" text-anchor="middle" fill="#C9C3B8" font-size="10.5" font-family="system-ui, sans-serif">30s .m4a Staff Pick audio</text>
+      <line x1="132" y1="424" x2="132" y2="266" stroke="#E5A93C" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrowGold)"/>
+
+      <!-- SPRING BOOT BOUNDARY -->
+      <rect x="262" y="114" width="600" height="394" rx="4" fill="rgba(30,78,121,0.10)" stroke="#2D6DA3" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <text x="278" y="135" fill="#63A4DA" font-size="11" font-weight="700" letter-spacing="1.2" font-family="system-ui, sans-serif">SPRING BOOT 4.0.2  ·  JAVA 17  (PORT 8080)</text>
+
+      <!-- SECURITY BAR -->
+      <rect x="280" y="150" width="564" height="58" rx="3" fill="#181714" stroke="#E5A93C" stroke-width="1.2"/>
+      <text x="298" y="175" fill="#E5A93C" font-size="11" font-weight="700" letter-spacing="0.8" font-family="system-ui, sans-serif">SECURITY &amp; JWT FILTER</text>
+      <text x="298" y="194" fill="#F6F4EE" font-size="11.5" font-family="system-ui, sans-serif">WebSecurityConfig  →  JWTFilter  →  TokenProvider   ·   BCrypt   ·   Stateless Bearer Auth</text>
+      <rect x="742" y="162" width="88" height="34" rx="2" fill="rgba(45,109,163,0.28)" stroke="#63A4DA" stroke-width="1"/>
+      <text x="786" y="177" text-anchor="middle" fill="#DCEAF7" font-size="9.5" font-weight="700" font-family="system-ui, sans-serif">ROLE_USER</text>
+      <text x="786" y="190" text-anchor="middle" fill="#E5A93C" font-size="9.5" font-weight="700" font-family="system-ui, sans-serif">ROLE_ADMIN</text>
+
+      <!-- COLUMN 2: CONTROLLERS -->
+      <rect x="280" y="226" width="168" height="264" rx="3" fill="#272520" stroke="rgba(246,244,238,0.16)"/>
+      <rect x="280" y="226" width="168" height="4" fill="#2D6DA3"/>
+      <text x="296" y="253" fill="#63A4DA" font-size="11" font-weight="700" letter-spacing="1" font-family="system-ui, sans-serif">2. CONTROLLERS</text>
+      <g font-family="Consolas, monospace" font-size="11" fill="#F6F4EE">
+        <rect x="294" y="268" width="140" height="30" rx="2" fill="#181714" stroke="rgba(246,244,238,0.14)"/>
+        <text x="364" y="287" text-anchor="middle">/login · /register</text>
+        <rect x="294" y="305" width="140" height="30" rx="2" fill="#181714" stroke="rgba(246,244,238,0.14)"/>
+        <text x="364" y="324" text-anchor="middle">/categories</text>
+        <rect x="294" y="342" width="140" height="30" rx="2" fill="#181714" stroke="rgba(246,244,238,0.14)"/>
+        <text x="364" y="361" text-anchor="middle">/products</text>
+        <rect x="294" y="379" width="140" height="30" rx="2" fill="#181714" stroke="rgba(246,244,238,0.14)"/>
+        <text x="364" y="398" text-anchor="middle">/cart</text>
+        <rect x="294" y="416" width="140" height="30" rx="2" fill="#181714" stroke="rgba(246,244,238,0.14)"/>
+        <text x="364" y="435" text-anchor="middle">/profile</text>
+        <rect x="294" y="453" width="140" height="28" rx="2" fill="#181714" stroke="#E5A93C" stroke-opacity="0.5"/>
+        <text x="364" y="471" text-anchor="middle">/orders</text>
+      </g>
+
+      <!-- COLUMN 3: SERVICES -->
+      <rect x="478" y="226" width="178" height="264" rx="3" fill="#272520" stroke="rgba(246,244,238,0.16)"/>
+      <rect x="478" y="226" width="178" height="4" fill="#2D6DA3"/>
+      <text x="494" y="253" fill="#63A4DA" font-size="11" font-weight="700" letter-spacing="1" font-family="system-ui, sans-serif">3. SERVICES</text>
+      <g font-family="system-ui, sans-serif" font-size="11" fill="#F6F4EE">
+        <rect x="492" y="268" width="150" height="32" rx="2" fill="#181714" stroke="rgba(246,244,238,0.14)"/>
+        <text x="567" y="288" text-anchor="middle">UserService <tspan fill="#E5A93C" font-size="9.5">★tx</tspan></text>
+        <rect x="492" y="306" width="150" height="30" rx="2" fill="#181714" stroke="rgba(246,244,238,0.14)"/>
+        <text x="567" y="325" text-anchor="middle">CategoryService</text>
+        <rect x="492" y="342" width="150" height="30" rx="2" fill="#181714" stroke="rgba(246,244,238,0.14)"/>
+        <text x="567" y="361" text-anchor="middle">ProductService</text>
+        <rect x="492" y="378" width="150" height="30" rx="2" fill="#181714" stroke="rgba(246,244,238,0.14)"/>
+        <text x="567" y="397" text-anchor="middle">ShoppingCartService</text>
+        <rect x="492" y="414" width="150" height="30" rx="2" fill="#181714" stroke="rgba(246,244,238,0.14)"/>
+        <text x="567" y="433" text-anchor="middle">ProfileService</text>
+        <rect x="492" y="450" width="150" height="31" rx="2" fill="#181714" stroke="#E5A93C" stroke-opacity="0.7"/>
+        <text x="567" y="470" text-anchor="middle">OrderService <tspan fill="#E5A93C" font-size="9.5">★tx</tspan></text>
+      </g>
+
+      <!-- COLUMN 4: REPOSITORIES -->
+      <rect x="686" y="226" width="158" height="264" rx="3" fill="#272520" stroke="rgba(246,244,238,0.16)"/>
+      <rect x="686" y="226" width="158" height="4" fill="#38A169"/>
+      <text x="700" y="253" fill="#68D391" font-size="11" font-weight="700" letter-spacing="1" font-family="system-ui, sans-serif">4. JPA REPOS</text>
+      <g font-family="system-ui, sans-serif" font-size="10.8" fill="#F6F4EE">
+        <rect x="700" y="272" width="130" height="27" rx="2" fill="#181714" stroke="rgba(246,244,238,0.14)"/>
+        <text x="765" y="289" text-anchor="middle">UserRepository</text>
+        <rect x="700" y="304" width="130" height="27" rx="2" fill="#181714" stroke="rgba(246,244,238,0.14)"/>
+        <text x="765" y="321" text-anchor="middle">CategoryRepository</text>
+        <rect x="700" y="336" width="130" height="27" rx="2" fill="#181714" stroke="rgba(246,244,238,0.14)"/>
+        <text x="765" y="353" text-anchor="middle">ProductRepository</text>
+        <rect x="700" y="368" width="130" height="27" rx="2" fill="#181714" stroke="rgba(246,244,238,0.14)"/>
+        <text x="765" y="385" text-anchor="middle">ShoppingCartRepo</text>
+        <rect x="700" y="400" width="130" height="27" rx="2" fill="#181714" stroke="rgba(246,244,238,0.14)"/>
+        <text x="765" y="417" text-anchor="middle">ProfileRepository</text>
+        <rect x="700" y="432" width="130" height="27" rx="2" fill="#181714" stroke="rgba(246,244,238,0.14)"/>
+        <text x="765" y="449" text-anchor="middle">OrderRepository</text>
+        <rect x="700" y="464" width="130" height="20" rx="2" fill="#181714" stroke="rgba(246,244,238,0.14)"/>
+        <text x="765" y="478" text-anchor="middle" font-size="9.8">OrderLineItemRepo</text>
+      </g>
+
+      <!-- COLUMN 5: DATABASE & TESTS -->
+      <rect x="898" y="210" width="182" height="175" rx="3" fill="#272520" stroke="#38A169" stroke-width="1.3"/>
+      <ellipse cx="989" cy="242" rx="58" ry="14" fill="#181714" stroke="#68D391" stroke-width="1.4"/>
+      <path d="M 931 242 v 34 c 0 8 26 14 58 14 s 58 -6 58 -14 v -34" fill="#181714" stroke="#68D391" stroke-width="1.4"/>
+      <text x="989" y="266" text-anchor="middle" fill="#68D391" font-size="13" font-weight="800" font-family="system-ui, sans-serif">MySQL</text>
+      <text x="989" y="310" text-anchor="middle" fill="#F6F4EE" font-size="12" font-weight="700" font-family="Consolas, monospace">recordshop</text>
+      <text x="989" y="332" text-anchor="middle" fill="#C9C3B8" font-size="10.5" font-family="system-ui, sans-serif">users · profiles · products</text>
+      <text x="989" y="348" text-anchor="middle" fill="#C9C3B8" font-size="10.5" font-family="system-ui, sans-serif">categories · shopping_cart</text>
+      <text x="989" y="364" text-anchor="middle" fill="#C9C3B8" font-size="10.5" font-family="system-ui, sans-serif">orders · order_line_items</text>
+
+      <!-- H2 & Tests Box -->
+      <rect x="898" y="408" width="182" height="100" rx="3" fill="#272520" stroke="rgba(246,244,238,0.2)"/>
+      <text x="989" y="434" text-anchor="middle" fill="#E5A93C" font-size="11" font-weight="700" letter-spacing="0.8" font-family="system-ui, sans-serif">TEST SUITE (16/16)</text>
+      <text x="989" y="456" text-anchor="middle" fill="#F6F4EE" font-size="12" font-weight="700" font-family="system-ui, sans-serif">JUnit 5 · Mockito</text>
+      <text x="989" y="476" text-anchor="middle" fill="#C9C3B8" font-size="10.5" font-family="system-ui, sans-serif">H2 in-memory DB</text>
+      <text x="989" y="492" text-anchor="middle" fill="#9AE6B4" font-size="10" font-family="system-ui, sans-serif">5 test classes passing</text>
+
+      <!-- FLOW ARROWS -->
+      <line x1="225" y1="218" x2="278" y2="180" stroke="#E5A93C" stroke-width="2" marker-end="url(#arrowGold)"/>
+      <line x1="225" y1="305" x2="278" y2="305" stroke="#63A4DA" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+      <line x1="364" y1="208" x2="364" y2="225" stroke="#E5A93C" stroke-width="1.8" marker-end="url(#arrowGold)"/>
+      <line x1="448" y1="358" x2="476" y2="358" stroke="#63A4DA" stroke-width="2" marker-end="url(#arrowBlue)"/>
+      <line x1="656" y1="358" x2="684" y2="358" stroke="#63A4DA" stroke-width="2" marker-end="url(#arrowBlue)"/>
+      <line x1="844" y1="305" x2="896" y2="305" stroke="#63A4DA" stroke-width="2" marker-end="url(#arrowBlue)"/>
+      <line x1="844" y1="455" x2="896" y2="455" stroke="#C9C3B8" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrowLight)"/>
+
+      <!-- Footer Legend -->
+      <text x="40" y="538" fill="#E5A93C" font-size="10.5" font-weight="600" font-family="system-ui, sans-serif">★tx = @Transactional atomic boundary (checkout stock decrement, order cancel restock, account cascade delete)</text>
+      <text x="1080" y="538" text-anchor="end" fill="#8A8479" font-size="10.5" font-family="system-ui, sans-serif">HTTP / JSON · Bearer JWT</text>
+    </svg>
